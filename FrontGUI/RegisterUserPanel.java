@@ -1,0 +1,95 @@
+package FrontGUI;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+/**
+ * RegisterUserPanel 클래스의 설명을 작성하세요.
+ *
+ * @author (작성자 이름)
+ * @version (버전 번호 또는 작성한 날짜)
+ */
+public class RegisterUserPanel extends JPanel implements ActionListener
+{
+    private MyFrame frame;
+    
+    JTextField userNameTextField = new JTextField(20);
+    JTextField stIDTextField = new JTextField(20);
+    JTextArea registerInfoTextArea = new JTextArea(15,40);
+    
+    JButton inputButton = new JButton("입력");
+    JButton registerButton = new JButton("등록");
+    JButton cancelButton = new JButton("취소");
+    /**
+     * RegisterUserPanel 클래스의 객체 생성자
+     */
+    public RegisterUserPanel(MyFrame frame)
+    {   
+        this.frame = frame;
+        
+        BorderLayout bl = new BorderLayout(5,5);
+        this.setLayout(bl);
+        
+        // 입력 패널
+        JPanel inputPanel = new JPanel();
+        
+        JLabel userNameLabel = new JLabel("이름");
+        JLabel stIDLabel = new JLabel("학번");
+        
+        inputPanel.setBackground(Color.GREEN);
+        inputPanel.add(userNameLabel);
+        inputPanel.add(userNameTextField);
+        inputPanel.add(stIDLabel);
+        inputPanel.add(stIDTextField);
+        inputPanel.add(inputButton);
+        
+        //등록 확인/취소 패널
+        JPanel checkInfoPanel = new JPanel();
+        
+        checkInfoPanel.add(registerButton);
+        checkInfoPanel.add(cancelButton);
+        
+        //이용자 정보 출력 패널
+        
+        JPanel registerInfoPanel = new JPanel();
+        
+        JLabel registerInfoLabel = new JLabel("등록 정보");
+        registerInfoPanel.add(registerInfoLabel);
+        
+        registerInfoPanel.add(registerInfoTextArea);
+        
+        //리스너 등록
+        userNameTextField.addActionListener(this);
+        stIDTextField.addActionListener(this);
+        inputButton.addActionListener(this);
+        registerButton.addActionListener(this);
+        cancelButton.addActionListener(this);
+        
+        this.add(checkInfoPanel,bl.CENTER);
+        this.add(registerInfoPanel,bl.SOUTH);
+        this.add(inputPanel,bl.NORTH);
+    }
+    
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public void actionPerformed(ActionEvent e)
+    {
+        JButton button = (JButton)e.getSource();
+        
+        String userName = userNameTextField.getText();
+        String stID = stIDTextField.getText();
+        
+        if(button == cancelButton){
+            frame.showPanel("main");
+        } else if(button == registerButton){
+            frame.getLibrary().registerNewBorrower(stID,userName);
+            registerInfoTextArea.setText("신규 이용자 등록이 완료되었습니다!");
+        }
+        
+    }
+}

@@ -1,3 +1,5 @@
+package FrontGUI;
+
 import java.awt.event.*;
 
 /**

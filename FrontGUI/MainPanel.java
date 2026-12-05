@@ -1,3 +1,5 @@
+package FrontGUI;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -21,19 +23,22 @@ public class MainPanel extends JPanel
         
         JButton loanButton = new JButton("대출");
         JButton returnButton = new JButton("반납");
+        JButton registerButton = new JButton("신규 책/이용자 등록");
         JButton checkButton = new JButton("대출 현황 조회");
         
         loanButton.addActionListener(new PanelChangeListener(frame, "loan"));
         returnButton.addActionListener(new PanelChangeListener(frame, "return"));
+        registerButton.addActionListener(new PanelChangeListener(frame, "register"));
         checkButton.addActionListener(new PanelChangeListener(frame, "check"));
         
-        GridLayout gl = new GridLayout(1,3,10,10);
+        GridLayout gl = new GridLayout(1,4,10,10);
         JPanel buttonPanel = new JPanel(gl);
         
         buttonPanel.setBorder(BorderFactory.createEmptyBorder(50, 50, 50, 50));
         
         buttonPanel.add(loanButton);
         buttonPanel.add(returnButton);
+        buttonPanel.add(registerButton);
         buttonPanel.add(checkButton);
         
         this.add(label,bl.NORTH);
