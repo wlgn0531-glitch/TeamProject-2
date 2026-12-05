@@ -59,7 +59,7 @@ public class ReturnPanel extends JPanel implements ActionListener
         inputBookID.addActionListener(this);
         inputButton.addActionListener(this);
         returnButton.addActionListener(this);
-        cancelButton.addActionListener(this);
+        cancelButton.addActionListener(new PanelChangeListener(frame, "main"));
         
         this.add(inputPanel,bl.NORTH);
         this.add(returnInfoPanel,bl.SOUTH);

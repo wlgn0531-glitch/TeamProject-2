@@ -60,7 +60,7 @@ public class LoanPanel extends JPanel implements ActionListener
         inputBookID.addActionListener(this);
         inputbutton.addActionListener(this);
         loanButton.addActionListener(this);
-        cancelButton.addActionListener(this);
+        cancelButton.addActionListener(new PanelChangeListener(frame, "main"));
         
         this.add(checkInfoPanel,bl.CENTER);
         this.add(loanInfoPanel,bl.SOUTH);
