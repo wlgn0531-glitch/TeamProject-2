@@ -12,7 +12,7 @@ public class Loan
     User borrower;
     private LocalDate dueDate;
     private LocalDate loanDate;
-    
+
     /**
      * Loan 클래스의 객체 생성자
      */
@@ -94,5 +94,14 @@ public class Loan
     {
         this.borrowedBook = null;
         this.borrower = null;
+    }
+
+    /**
+     * 장기대출시 반납일을 재설정하는 메소드
+     *
+     */
+    public void setLongTermBorrowBookDueDate()
+    {
+        this.dueDate = loanDate.plusDays(90);
     }
 }

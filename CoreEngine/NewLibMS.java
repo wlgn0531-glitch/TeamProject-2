@@ -214,5 +214,43 @@ public class NewLibMS
             System.out.print("대출 중인 책이 없습니다.");
         }
     }
+    
+    /**
+     * 책을 빌리는 메소드
+     *
+     * @param  stID : 학생의 학번
+     *         bookID : 책 등록번호
+     */
+    public void longTermBorrowBook(String stID, int bookID)
+    {
+        Book book = bookDB.search(bookID);
+        User user = userDB.search(stID);
+        book.display();
+        user.display();
+        boolean resultBook = book.check();
+        boolean resultUser = user.check();
+
+        if(resultBook == false && resultUser==false){
+            System.out.println("책과 이용자 모두 대출 불가능한 상태입니다!");
+        }
+        else if(resultBook == true && resultUser == false){
+            System.out.println("이용자가 대출 불가능한 상태입니다!");
+        }
+        else if(resultBook == false && resultUser == true){
+            System.out.println("책이 대출 불가능한 상태입니다!");
+        }
+        else{
+            Loan loan = new Loan(user, book);
+            
+            book.connect(loan);
+            loan.connect(book,user);            
+            user.connect(loan);
+            
+            loan.setLongTermBorrowBookDueDate();
+            
+            loan.display();
+            loanDB.addLoan(loan);
+        }
+    }
 }
 
