@@ -29,11 +29,11 @@ public class Book implements Comparable
      * Book 객체를 출력하는 메소드
      *
      */
-    public void display()
+    public String display()
     {
-        System.out.println("책 등록번호: " + bookID);
-        System.out.println("책 제목: " + title);
-        System.out.println("저자: " + author);
+        return "책 등록번호: " + bookID + 
+                "\n책 제목: " + title +
+                "\n저자: " + author + "\n";
     }
 
     /**

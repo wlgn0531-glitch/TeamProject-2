@@ -79,7 +79,7 @@ public class BookDB
         return db;
     }
 
-     /**
+    /**
      * 책 객체를 삭제하는 메소드
      *
      * @param  bookID : 삭제할 책의 책 등록번호
@@ -98,21 +98,54 @@ public class BookDB
      * @param  y  메소드의 샘플 파라미터
      * @return    x 와 y의 합
      */
-    public void displayOnLoanBook()
+    public String displayOnLoanBook()
     {   
+        String message = "";
         Iterator<Book> it = db.iterator();
 
         while(it.hasNext()){
             Book book = it.next();
             boolean checkResult = book.check();
             if(checkResult == false){
-                book.display();
+                message += book.display() + 
+                "\n" + book.loanData.borrower.display();
+
+                updateAllBooksOnLoan = true;
+            }
+        }
+        
+        if(updateAllBooksOnLoan == false){
+            message += "대출 중인 책이 없습니다.";
+        }
+        return message;
+    }
+
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public String displayForLoanBook()
+    {
+        String message = "";
+        Iterator<Book> it = db.iterator();
+
+        while(it.hasNext()){
+            Book book = it.next();
+            boolean checkResult = book.check();
+            if(checkResult == true){
+                message += book.display() + 
+                            "\n";
+
                 updateAllBooksOnLoan = false;
             }
         }
         if(updateAllBooksOnLoan){
-            System.out.print("대출 중인 책이 없습니다.");
+            message += "대출 가능한 책이 없습니다.";
         }
+        return message;
     }
 
+    
 }

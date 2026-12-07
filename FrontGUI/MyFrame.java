@@ -29,6 +29,9 @@ public class MyFrame extends JFrame
         MainPanel mainPanel = new MainPanel(this);
         LoanPanel loanPanel = new LoanPanel(this);
         ReturnPanel returnPanel = new ReturnPanel(this);
+        DeletePanel deletePanel = new DeletePanel(this);
+        DeleteBookPanel deleteBookPanel = new DeleteBookPanel(this);
+        DeleteUserPanel deleteUserPanel = new DeleteUserPanel(this);
         RegisterPanel registerPanel = new RegisterPanel(this);
         RegisterBookPanel rbPanel = new RegisterBookPanel(this);
         RegisterUserPanel ruPanel = new RegisterUserPanel(this);
@@ -37,6 +40,9 @@ public class MyFrame extends JFrame
         space.add(mainPanel, "main");
         space.add(loanPanel, "loan");
         space.add(returnPanel, "return");
+        space.add(deletePanel,"delete");
+        space.add(deleteBookPanel,"deleteBook");
+        space.add(deleteUserPanel,"deleteUser");
         space.add(registerPanel, "register");
         space.add(rbPanel, "registerBook");
         space.add(ruPanel, "registerUser");

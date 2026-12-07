@@ -29,10 +29,10 @@ public class Loan
      * Loan객체를 출력하는 메소드
      *
      */
-    public void display()
+    public String display()
     {
-        System.out.println("대출일: " + loanDate);
-        System.out.println("반납 예정일: " + dueDate);
+        return "대출일: " + loanDate +
+            "반납 예정일: " + dueDate;
     }
 
     /**

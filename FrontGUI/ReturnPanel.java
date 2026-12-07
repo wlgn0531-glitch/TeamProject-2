@@ -19,7 +19,7 @@ public class ReturnPanel extends JPanel implements ActionListener
     JTextField inputBookID = new JTextField(20);
     JTextArea returnInfoTextArea = new JTextArea(15,40);    
     
-    JButton inputButton = new JButton("입력");
+    JButton clearButton = new JButton("Clear");
     JButton returnButton = new JButton("반납");
     JButton cancelButton = new JButton("취소");
     /**
@@ -38,7 +38,6 @@ public class ReturnPanel extends JPanel implements ActionListener
         inputPanel.setBackground(Color.GREEN);
         inputPanel.add(bookID);
         inputPanel.add(inputBookID);
-        inputPanel.add(inputButton);
         
         //반납 확인/취소 패널
         JPanel checkInfoPanel = new JPanel();
@@ -54,10 +53,10 @@ public class ReturnPanel extends JPanel implements ActionListener
         returnInfoPanel.add(returnInfoLabel);
         
         returnInfoPanel.add(returnInfoTextArea);
-        
+        returnInfoPanel.add(clearButton);
         //리스너 등록
         inputBookID.addActionListener(this);
-        inputButton.addActionListener(this);
+        clearButton.addActionListener(this);
         returnButton.addActionListener(this);
         cancelButton.addActionListener(new PanelChangeListener(frame, "main"));
         
@@ -83,7 +82,9 @@ public class ReturnPanel extends JPanel implements ActionListener
             frame.showPanel("main");
         } else if(button == returnButton){
             frame.getLibrary().returnBook(bookid);
-            returnInfoTextArea.setText("반납이 완료되었습니다!");
+            returnInfoTextArea.append(frame.getLibrary().getMessage());
+        } else if(button == clearButton){
+            returnInfoTextArea.setText("");
         }
         
     }

@@ -18,7 +18,7 @@ public class LoanPanel extends JPanel implements ActionListener
     private JTextField inputBookID = new JTextField(20);
     private JTextArea loanInfoTextArea = new JTextArea(15,40);
     
-    private JButton inputbutton = new JButton("입력");
+    private JButton clearButton = new JButton("Clear");
     private JButton loanButton = new JButton("대출");
     private JButton cancelButton = new JButton("취소");
     /**
@@ -41,7 +41,6 @@ public class LoanPanel extends JPanel implements ActionListener
         inputPanel.add(inputStID);
         inputPanel.add(bookID);
         inputPanel.add(inputBookID);
-        inputPanel.add(inputbutton);
 
         //대출 확인/취소 패널
         JPanel checkInfoPanel = new JPanel();
@@ -53,12 +52,13 @@ public class LoanPanel extends JPanel implements ActionListener
         JPanel loanInfoPanel = new JPanel();
         JLabel loanInfoLabel = new JLabel("대출 정보");
         loanInfoPanel.add(loanInfoLabel);
-
+        
         loanInfoPanel.add(loanInfoTextArea);
+        loanInfoPanel.add(clearButton);
         //리스너 등록
         inputStID.addActionListener(this);
         inputBookID.addActionListener(this);
-        inputbutton.addActionListener(this);
+        clearButton.addActionListener(this);
         loanButton.addActionListener(this);
         cancelButton.addActionListener(new PanelChangeListener(frame, "main"));
         
@@ -84,7 +84,9 @@ public class LoanPanel extends JPanel implements ActionListener
             frame.showPanel("main");
         } else if(button == loanButton){
             frame.getLibrary().borrowBook(stID,bookID);
-            loanInfoTextArea.setText("대출이 완료되었습니다");
+            loanInfoTextArea.append(frame.getLibrary().getMessage());
+        } else if(button == clearButton){
+            loanInfoTextArea.setText("");
         }
         
     }

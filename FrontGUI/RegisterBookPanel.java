@@ -88,7 +88,7 @@ public class RegisterBookPanel extends JPanel implements ActionListener
             frame.showPanel("main");
         } else if(button == registerButton){
             frame.getLibrary().registerNewBook(bookName, bookAuthor);
-            registerInfoTextArea.setText("신규 책 등록이 완료되었습니다!");
+            registerInfoTextArea.append(frame.getLibrary().getMessage());
         }
         
     }

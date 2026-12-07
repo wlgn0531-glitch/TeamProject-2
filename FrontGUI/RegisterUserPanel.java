@@ -88,7 +88,7 @@ public class RegisterUserPanel extends JPanel implements ActionListener
             frame.showPanel("main");
         } else if(button == registerButton){
             frame.getLibrary().registerNewBorrower(stID,userName);
-            registerInfoTextArea.setText("신규 이용자 등록이 완료되었습니다!");
+            registerInfoTextArea.append(frame.getLibrary().getMessage());
         }
         
     }

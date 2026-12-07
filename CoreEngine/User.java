@@ -30,10 +30,10 @@ public class User
      * User객체를 출력하는 메소드
      *
      */
-    public void display()
+    public String display()
     {
-        System.out.println("학번: " + stID);
-        System.out.println("이름: " + name);
+        return "학번: " + stID +
+        "이름: " + name;
     }
 
     /**
@@ -41,10 +41,22 @@ public class User
      *
      * @return  boolean : 이용자가 대출 가능하다면 true 그렇지 않다면 false
      */
-    public boolean check()
+    public boolean checkMaxLoan()
     {
         return this.loanList.size() < 3;
     }
+
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public boolean check()
+    {
+        return this.loanList.isEmpty();
+    }
+
 
     /**
      * 이용자의 학번을 반환하는 메소드
