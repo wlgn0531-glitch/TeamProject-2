@@ -40,7 +40,7 @@ public class UserDB
         return db.get(stID);
     }
     
-        /**
+    /**
      * 이용자DB에 이미 이용자가 있는지 확인하는 메소드
      *
      * @param  stID 새로 추가하려고 하는 이용자의 학번
