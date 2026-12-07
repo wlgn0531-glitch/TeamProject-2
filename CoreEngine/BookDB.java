@@ -108,7 +108,7 @@ public class BookDB
             boolean checkResult = book.check();
             if(checkResult == false){
                 message += book.display() + 
-                "\n";
+                "\n-----------------------------\n";
 
                 updateAllBooksOnLoan = true;
             }
@@ -117,7 +117,7 @@ public class BookDB
         if(updateAllBooksOnLoan == false){
             message += "대출 중인 책이 없습니다.";
         }
-        return message+ "\n---------------------------";
+        return message;
     }
 
     /**
@@ -136,7 +136,7 @@ public class BookDB
             boolean checkResult = book.check();
             if(checkResult == true){
                 message += book.display() + 
-                            "\n";
+                            "\n-----------------------------\n";
 
                 updateAllBooksOnLoan = false;
             }
@@ -144,7 +144,7 @@ public class BookDB
         if(updateAllBooksOnLoan == true){
             message += "대출 가능한 책이 없습니다.";
         }
-        return message + "\n---------------------------";
+        return message;
     }
 
     
