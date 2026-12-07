@@ -43,11 +43,11 @@ public class NewLibMS
     public void borrowBook(String userID,int bookID)
     {   
         message = "";
-        Book book = bookDB.search(bookID);
-        User user = userDB.search(userID);
+        Book borrowedBook = bookDB.search(bookID);
+        User borrower = userDB.search(userID);
 
-        boolean resultBook = book.check();
-        boolean resultUser = user.checkMaxLoan();
+        boolean resultBook = borrowedBook.check();
+        boolean resultUser = borrower.checkMaxLoan();
 
         if(resultBook == false && resultUser==false){
             System.out.println("책과 이용자 모두 대출 불가능한 상태입니다!\n");
@@ -59,16 +59,16 @@ public class NewLibMS
             System.out.println("책이 대출 불가능한 상태입니다!\n");
         }
         else{
-            Loan loan = new Loan(user, book);
+            Loan loan = new Loan(borrower, borrowedBook);
 
-            loan.connect(book,user);            
-            book.connect(loan);
-            user.connect(loan);
+            loan.connect(borrowedBook,borrower);            
+            borrowedBook.connect(loan);
+            borrower.connect(loan);
 
             loanDB.addLoan(loan);
 
-            message += book.display() + 
-            "\n" + user.display() +
+            message += borrowedBook.display() + 
+            "\n" + borrower.display() +
             "\n" + loan.display() + 
             "\n<<대출이 완료되었습니다>>\n----------------------------\n";
         }
