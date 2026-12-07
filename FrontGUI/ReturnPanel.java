@@ -55,7 +55,6 @@ public class ReturnPanel extends JPanel implements ActionListener
         returnInfoPanel.add(returnInfoTextArea);
         returnInfoPanel.add(clearButton);
         //리스너 등록
-        inputBookID.addActionListener(this);
         clearButton.addActionListener(this);
         returnButton.addActionListener(this);
         cancelButton.addActionListener(new PanelChangeListener(frame, "main"));

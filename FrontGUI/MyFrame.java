@@ -20,7 +20,7 @@ public class MyFrame extends JFrame
      */
     public MyFrame()
     {       
-        this.setTitle("");
+        this.setTitle("자동 대출／반납기");
         this.setSize(750,400);
 
         BorderLayout bl = new BorderLayout(10,50);

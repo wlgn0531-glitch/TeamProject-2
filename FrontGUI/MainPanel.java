@@ -19,7 +19,7 @@ public class MainPanel extends JPanel
     {   
         BorderLayout bl = new BorderLayout();
         this.setLayout(bl);
-        JLabel label = new JLabel("자동 대출/반납기");
+        JLabel label = new JLabel("");
         
         JButton loanButton = new JButton("대출");
         JButton returnButton = new JButton("반납");

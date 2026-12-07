@@ -9,14 +9,6 @@ import java.util.HashMap;
 public class LoanDB
 {   
     private HashMap<Integer,Loan> db;
-    /**
-     * LoanDB 클래스의 객체 생성자
-     *
-     */
-    public LoanDB()
-    {
-        
-    }
 
     /**
      * 대출 객체를 저장할 데이터베이스를 초기화하는 메소드

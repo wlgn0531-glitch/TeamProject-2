@@ -47,12 +47,11 @@ public class User
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 대출한 책이 없는지 확인하는 메소드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @return    boolean : 대출한 책이 없다면 true 있다면 false
      */
-    public boolean check()
+    public boolean emptyLoanCheck()
     {
         return this.loanList.isEmpty();
     }

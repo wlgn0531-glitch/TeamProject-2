@@ -60,8 +60,6 @@ public class RegisterBookPanel extends JPanel implements ActionListener
         registerInfoPanel.add(clearButton);
         
         //리스너 등록
-        bookNameTextField.addActionListener(this);
-        authorTextField.addActionListener(this);
         registerButton.addActionListener(this);
         cancelButton.addActionListener(this);
         clearButton.addActionListener(this);

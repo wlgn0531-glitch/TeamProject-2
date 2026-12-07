@@ -56,7 +56,6 @@ public class DeleteUserPanel extends JPanel implements ActionListener
         deleteInfoPanel.add(clearButton);
         
         //리스너 등록
-        stIDTextField.addActionListener(this);
         deleteButton.addActionListener(this);
         cancelButton.addActionListener(new PanelChangeListener(frame, "delete"));
         clearButton.addActionListener(this);

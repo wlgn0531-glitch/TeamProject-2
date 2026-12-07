@@ -116,30 +116,30 @@ public class NewLibMS
     public void returnBook(int bookID)
     {   
         message = "";
-        Book book = bookDB.search(bookID);
-        if(book.loanData == null){
+        Book returnedBook = bookDB.search(bookID);
+        if(returnedBook.loanData == null){
             System.out.println("대출 중인 책이 아님!\n");
         }else{
-            Loan loanData = book.loanData;
-            User borrower = loanData.borrower;
+            Loan loanData = returnedBook.loanData;
+            User returner = loanData.borrower;
             boolean overdue = loanData.checkOverdue();
 
             if(overdue){
                 long overdueDays = loanData.getOverdueDays();
-                borrower.setBan(overdueDays);
+                returner.setBan(overdueDays);
             }
             Return returnData = new Return(loanData);
 
             returnDB.addReturn(returnData);
 
-            borrower.disconnect(loanData);
-            book.disconnect();
+            returner.disconnect(loanData);
+            returnedBook.disconnect();
             loanData.disconnect();
 
             loanDB.deleteLoan(bookID);
 
-            message += book.display() + 
-            "\n" + borrower.display() + 
+            message += returnedBook.display() + 
+            "\n" + returner.display() + 
             "\n<<반납이 완료되었습니다>>\n----------------------------\n";
         }
     }
@@ -158,8 +158,8 @@ public class NewLibMS
             return;
         }
 
-        boolean checkResult = user.check();
-        if(checkResult == false){
+        boolean emptyLoanResult = user.emptyLoanCheck();
+        if(emptyLoanResult == false){
             message += "대출중인 책이 있으므로 삭제할 수 없습니다.\n";
             return;
         }
@@ -195,10 +195,8 @@ public class NewLibMS
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 대출중인 책 출력
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
      */
     public void displayBooksOnLoan()
     {   
@@ -206,10 +204,8 @@ public class NewLibMS
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 대출 가능한 책 출력
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
      */
     public void displayBooksForLoan()
     {   
@@ -217,7 +213,7 @@ public class NewLibMS
     }
 
     /**
-     * 책을 빌리는 메소드
+     * 책을 장기대출하는 메소드
      *
      * @param  stID : 학생의 학번
      *         bookID : 책 등록번호
@@ -225,45 +221,63 @@ public class NewLibMS
     public void longTermBorrowBook(String stID, int bookID)
     {   
         message = "";
-        Book book = bookDB.search(bookID);
-        User user = userDB.search(stID);
-        book.display();
-        user.display();
-        boolean resultBook = book.check();
-        boolean resultUser = user.check();
 
-        if(resultBook == false && resultUser==false){
-            System.out.println("책과 이용자 모두 대출 불가능한 상태입니다!");
+        Book borrowedBook = bookDB.search(bookID);
+        User borrower = userDB.search(stID);
+
+        borrowedBook.display();
+        borrower.display();
+
+        if(borrower != null && borrowedBook != null){
+            borrowedBook.display();
+            borrower.display();
         }
-        else if(resultBook == true && resultUser == false){
-            System.out.println("이용자가 대출 불가능한 상태입니다!");
+        else if(borrower == null && borrowedBook != null){
+            System.out.println("이용자를 찾을 수 없음!");
         }
-        else if(resultBook == false && resultUser == true){
-            System.out.println("책이 대출 불가능한 상태입니다!");
+        else if(borrower != null && borrowedBook == null){
+            System.out.println("책을 찾을 수 없음!");
+        }
+        else if(borrower == null && borrowedBook == null){
+            System.out.println("이용자와 책을 찾을 수 없음!");
         }
         else{
-            Loan loan = new Loan(user, book);
+            boolean resultBook = borrowedBook.check();
+            boolean resultUser = borrower.checkMaxLoan();
 
-            book.connect(loan);
-            loan.connect(book,user);            
-            user.connect(loan);
+            if(resultBook == false && resultUser==false){
+                System.out.println("책과 이용자 모두 대출 불가능한 상태입니다!");
+            }
+            else if(resultBook == true && resultUser == false){
+                System.out.println("이용자가 대출 불가능한 상태입니다!");
+            }
+            else if(resultBook == false && resultUser == true){
+                System.out.println("책이 대출 불가능한 상태입니다!");
+            }
+            else{
+                Loan loan = new Loan(borrower, borrowedBook);
 
-            loan.setLongTermBorrowBookDueDate();
+                borrowedBook.connect(loan);
+                loan.connect(borrowedBook,borrower);
+                
+                borrower.connect(loan);
 
-            message += book.display() + 
-            "\n" + user.display() +
-            "\n" + loan.display() + 
-            "\n<<대출이 완료되었습니다>>\n----------------\n";
-            
-            loanDB.addLoan(loan);
+                loan.setLongTermBorrowBookDueDate();
+
+                message += borrowedBook.display() + 
+                "\n" + borrower.display() +
+                "\n" + loan.display() + 
+                "\n<<대출이 완료되었습니다>>\n----------------\n";
+
+                loanDB.addLoan(loan);
+            }
         }
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * GUI에 표시할 메시지를 반환하는 메소드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @return    String : GUI에 표시할 메시지
      */
     public String getMessage()
     {

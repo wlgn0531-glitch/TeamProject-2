@@ -60,8 +60,6 @@ public class RegisterUserPanel extends JPanel implements ActionListener
         registerInfoPanel.add(clearButton);
         
         //리스너 등록
-        userNameTextField.addActionListener(this);
-        stIDTextField.addActionListener(this);
         registerButton.addActionListener(this);
         cancelButton.addActionListener(this);
         clearButton.addActionListener(this);

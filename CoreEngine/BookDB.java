@@ -1,4 +1,3 @@
-
 package CoreEngine;
 import java.util.TreeSet;
 import java.util.Iterator;
@@ -6,22 +5,14 @@ import java.util.Iterator;
 /**
  * 책 객체를 저장하는 클래스.
  *
- * @author (2023320012 강성하,202332010박성준,202332029정지후,202332006정준영)
- * @version (2026/11/29)
+ * @author (202332029정지후,202332006정준영)
+ * @version (2026/12/08)
  */
 public class BookDB
 {      
     private int nextID = 0;
     TreeSet<Book> db;
     boolean updateAllBooksOnLoan;
-    /**
-     * BookDB 클래스의 객체 생성자
-     *
-     */
-    public BookDB()
-    {
-
-    }
 
     /**
      * 책을 저장할 데이터베이스를 초기화하는 메소드
@@ -36,7 +27,7 @@ public class BookDB
      * 책 찾는 메소드
      *
      * @param    bookID : 찾을 책 아이다
-     * @return   찾은 책
+     * @return   찾은 책 객체
      */
     public Book search(int bookID)
     {   
@@ -51,6 +42,7 @@ public class BookDB
     /**
      * bookID를 할당하는 메소드
      *
+     * @return    int : 등록할 책에 부여할 책 등록번호
      */
     public int getNewID()
     {
@@ -69,10 +61,9 @@ public class BookDB
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 세팅된 bookDB를 반환하는 메소드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @return    TreeSet<Book> : 세팅된 bookDB
      */
     public TreeSet<Book> getDB()
     {
@@ -93,10 +84,9 @@ public class BookDB
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 대출중인 책 출력
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @return    대출중인 책 목록 또는 해당하는 책 없음 메시지
      */
     public String displayOnLoanBook()
     {   
@@ -121,10 +111,9 @@ public class BookDB
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 대출 가능한 책 출력
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @return    대출 가능한 책 목록 또는 해당하는 책 없음 메시지
      */
     public String displayForLoanBook()
     {
@@ -146,6 +135,4 @@ public class BookDB
         }
         return message;
     }
-
-    
 }
