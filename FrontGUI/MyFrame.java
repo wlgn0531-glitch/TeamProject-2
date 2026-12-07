@@ -21,7 +21,7 @@ public class MyFrame extends JFrame
     public MyFrame()
     {       
         this.setTitle("자동 대출／반납기");
-        this.setSize(1000,600);
+        this.setSize(750,400);
 
         BorderLayout bl = new BorderLayout(10,50);
         this.setLayout(bl);
