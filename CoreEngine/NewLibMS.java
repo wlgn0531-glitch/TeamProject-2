@@ -70,7 +70,7 @@ public class NewLibMS
             message += book.display() + 
             "\n" + user.display() +
             "\n" + loan.display() + 
-            "\n<<대출이 완료되었습니다>>\n----------------\n";
+            "\n<<대출이 완료되었습니다>>\n----------------------------\n";
         }
     }
 
@@ -140,7 +140,7 @@ public class NewLibMS
 
             message += book.display() + 
             "\n" + borrower.display() + 
-            "\n<<반납이 완료되었습니다>>\n----------------\n";
+            "\n<<반납이 완료되었습니다>>\n----------------------------\n";
         }
     }
 

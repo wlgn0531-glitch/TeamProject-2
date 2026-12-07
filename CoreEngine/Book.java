@@ -33,7 +33,7 @@ public class Book implements Comparable
     {
         return "책 등록번호: " + bookID + 
                 "\n책 제목: " + title +
-                "\n저자: " + author + "\n";
+                "\n저자: " + author;
     }
 
     /**

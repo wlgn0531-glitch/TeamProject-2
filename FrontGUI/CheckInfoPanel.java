@@ -30,7 +30,7 @@ public class CheckInfoPanel extends JPanel implements ActionListener
 
         //updatePanel
         JPanel updatePanel = new JPanel();
-
+        updatePanel.setBackground(Color.GREEN);
         updatePanel.add(updateButton);
 
         //TextAreaPanel

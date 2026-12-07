@@ -102,13 +102,13 @@ public class BookDB
     {   
         String message = "";
         Iterator<Book> it = db.iterator();
-
+        updateAllBooksOnLoan = false;
         while(it.hasNext()){
             Book book = it.next();
             boolean checkResult = book.check();
             if(checkResult == false){
                 message += book.display() + 
-                "\n" + book.loanData.borrower.display();
+                "\n";
 
                 updateAllBooksOnLoan = true;
             }
@@ -117,7 +117,7 @@ public class BookDB
         if(updateAllBooksOnLoan == false){
             message += "대출 중인 책이 없습니다.";
         }
-        return message;
+        return message+ "\n---------------------------";
     }
 
     /**
@@ -130,7 +130,7 @@ public class BookDB
     {
         String message = "";
         Iterator<Book> it = db.iterator();
-
+        updateAllBooksOnLoan = true;
         while(it.hasNext()){
             Book book = it.next();
             boolean checkResult = book.check();
@@ -141,10 +141,10 @@ public class BookDB
                 updateAllBooksOnLoan = false;
             }
         }
-        if(updateAllBooksOnLoan){
+        if(updateAllBooksOnLoan == true){
             message += "대출 가능한 책이 없습니다.";
         }
-        return message;
+        return message + "\n---------------------------";
     }
 
     

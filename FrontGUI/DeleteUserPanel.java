@@ -17,6 +17,7 @@ public class DeleteUserPanel extends JPanel implements ActionListener
     JTextField stIDTextField = new JTextField(20);
     JTextArea deleteInfoTextArea = new JTextArea(15,40);
     
+    private JButton clearButton = new JButton("Clear");
     JButton deleteButton = new JButton("삭제");
     JButton cancelButton = new JButton("취소");
     /**
@@ -52,11 +53,13 @@ public class DeleteUserPanel extends JPanel implements ActionListener
         deleteInfoPanel.add(deleteInfoLabel);
     
         deleteInfoPanel.add(deleteInfoTextArea);
+        deleteInfoPanel.add(clearButton);
         
         //리스너 등록
         stIDTextField.addActionListener(this);
         deleteButton.addActionListener(this);
         cancelButton.addActionListener(new PanelChangeListener(frame, "delete"));
+        clearButton.addActionListener(this);
         
         this.add(checkInfoPanel,bl.CENTER);
         this.add(deleteInfoPanel,bl.SOUTH);
@@ -80,6 +83,8 @@ public class DeleteUserPanel extends JPanel implements ActionListener
         } else if(button == deleteButton){
             frame.getLibrary().deleteUser(stID);
             deleteInfoTextArea.append(frame.getLibrary().getMessage());
+        } else if(button == clearButton){
+            deleteInfoTextArea.setText("");
         }
         
     }

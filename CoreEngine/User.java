@@ -33,7 +33,7 @@ public class User
     public String display()
     {
         return "학번: " + stID +
-        "이름: " + name;
+        "\n이름: " + name;
     }
 
     /**

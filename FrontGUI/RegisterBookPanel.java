@@ -18,7 +18,7 @@ public class RegisterBookPanel extends JPanel implements ActionListener
     JTextField authorTextField = new JTextField(20);
     JTextArea registerInfoTextArea = new JTextArea(15,40);
     
-    JButton inputButton = new JButton("입력");
+    private JButton clearButton = new JButton("Clear");
     JButton registerButton = new JButton("등록");
     JButton cancelButton = new JButton("취소");
     /**
@@ -42,7 +42,6 @@ public class RegisterBookPanel extends JPanel implements ActionListener
         inputPanel.add(bookNameTextField);
         inputPanel.add(authorLabel);
         inputPanel.add(authorTextField);
-        inputPanel.add(inputButton);
         
         //등록 확인/취소 패널
         JPanel checkInfoPanel = new JPanel();
@@ -58,13 +57,14 @@ public class RegisterBookPanel extends JPanel implements ActionListener
         registerInfoPanel.add(registerInfoLabel);
     
         registerInfoPanel.add(registerInfoTextArea);
+        registerInfoPanel.add(clearButton);
         
         //리스너 등록
         bookNameTextField.addActionListener(this);
         authorTextField.addActionListener(this);
-        inputButton.addActionListener(this);
         registerButton.addActionListener(this);
         cancelButton.addActionListener(this);
+        clearButton.addActionListener(this);
         
         this.add(checkInfoPanel,bl.CENTER);
         this.add(registerInfoPanel,bl.SOUTH);
@@ -89,6 +89,8 @@ public class RegisterBookPanel extends JPanel implements ActionListener
         } else if(button == registerButton){
             frame.getLibrary().registerNewBook(bookName, bookAuthor);
             registerInfoTextArea.append(frame.getLibrary().getMessage());
+        } else if(button == clearButton){
+            registerInfoTextArea.setText("");
         }
         
     }

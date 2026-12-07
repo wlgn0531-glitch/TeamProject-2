@@ -21,7 +21,7 @@ public class MyFrame extends JFrame
     public MyFrame()
     {       
         this.setTitle("");
-        this.setSize(750,500);
+        this.setSize(750,400);
 
         BorderLayout bl = new BorderLayout(10,50);
         this.setLayout(bl);

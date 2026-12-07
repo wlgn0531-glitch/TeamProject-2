@@ -32,7 +32,7 @@ public class Loan
     public String display()
     {
         return "대출일: " + loanDate +
-            "반납 예정일: " + dueDate;
+            "\n반납 예정일: " + dueDate;
     }
 
     /**
