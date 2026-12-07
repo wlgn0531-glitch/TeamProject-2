@@ -26,8 +26,9 @@ public class Loan
     }
 
     /**
-     * Loan객체를 출력하는 메소드
+     * loan객체를 출력하는 메소드
      *
+     * @return    String loan객체 정보
      */
     public String display()
     {

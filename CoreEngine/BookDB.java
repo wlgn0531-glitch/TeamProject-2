@@ -97,7 +97,7 @@ public class BookDB
             Book book = it.next();
             boolean checkResult = book.check();
             if(checkResult == false){
-                message += book.display() + 
+                message += book.display() + "\n" + book.loanData.borrower.display()+
                 "\n-----------------------------\n";
 
                 updateAllBooksOnLoan = true;

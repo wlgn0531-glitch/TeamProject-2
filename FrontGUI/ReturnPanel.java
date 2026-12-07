@@ -7,18 +7,18 @@ import java.awt.BorderLayout;
 import java.awt.event.*;
 
 /**
- * ReturnPanel 클래스의 설명을 작성하세요.
+ * 반납 화면 패널
  *
- * @author (작성자 이름)
- * @version (버전 번호 또는 작성한 날짜)
+ * @author (202332029정지후,202332006정준영)
+ * @version (2026/12/08)
  */
 public class ReturnPanel extends JPanel implements ActionListener
 {
     private MyFrame frame;
-    
+
     JTextField inputBookID = new JTextField(20);
     JTextArea returnInfoTextArea = new JTextArea(15,40);    
-    
+
     JButton clearButton = new JButton("Clear");
     JButton returnButton = new JButton("반납");
     JButton cancelButton = new JButton("취소");
@@ -30,62 +30,56 @@ public class ReturnPanel extends JPanel implements ActionListener
         this.frame = frame;
         BorderLayout bl = new BorderLayout(5,5);
         this.setLayout(bl);
-        
-        //입력 패널
+
         JPanel inputPanel = new JPanel();
         JLabel bookID = new JLabel("책 등록번호");
-        
+
         inputPanel.setBackground(Color.GREEN);
         inputPanel.add(bookID);
         inputPanel.add(inputBookID);
-        
-        //반납 확인/취소 패널
+
         JPanel checkInfoPanel = new JPanel();
-        
+
         checkInfoPanel.add(returnButton);
         checkInfoPanel.add(cancelButton);
-        
-        //책 정보 출력 패널
-        
+
         JPanel returnInfoPanel = new JPanel();
         JLabel returnInfoLabel = new JLabel("책 정보");
-        
+
         returnInfoPanel.add(returnInfoLabel);
-        
+
         returnInfoPanel.add(returnInfoTextArea);
         returnInfoPanel.add(clearButton);
-        //리스너 등록
+
         clearButton.addActionListener(this);
         returnButton.addActionListener(this);
         cancelButton.addActionListener(new PanelChangeListener(frame, "main"));
-        
+
         this.add(inputPanel,bl.NORTH);
         this.add(returnInfoPanel,bl.SOUTH);
         this.add(checkInfoPanel,bl.CENTER);
     }
-    
+
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 버튼 클릭 시 동작을 처리하는 메소드
+     * 반납 버튼은 책을 반납하고 결과 메시지를 출력하며, Clear 버튼은 출력 영역을 비운다.
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @param e : 반납, 취소, Clear 버튼 중 하나가 클릭되었을 때 발생하는 이벤트
      */
     public void actionPerformed(ActionEvent e)
     {
         JButton button = (JButton)e.getSource();
-        
+
         String bookID = inputBookID.getText();
-        int bookid = Integer.parseInt(bookID);
-        
+        int intBookID = Integer.parseInt(bookID);
+
         if(button == cancelButton){
             frame.showPanel("main");
         } else if(button == returnButton){
-            frame.getLibrary().returnBook(bookid);
+            frame.getLibrary().returnBook(intBookID);
             returnInfoTextArea.append(frame.getLibrary().getMessage());
         } else if(button == clearButton){
             returnInfoTextArea.setText("");
         }
-        
     }
-
 }

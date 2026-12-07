@@ -5,7 +5,7 @@ import java.awt.*;
 import java.awt.event.*;
 
 /**
- * LoanPanel 클래스의 설명을 작성하세요.
+ * 대출 화면 패널
  *
  * @author (202332029정지후,202332006정준영)
  * @version (2026/12/08)
@@ -13,11 +13,11 @@ import java.awt.event.*;
 public class LoanPanel extends JPanel implements ActionListener
 {   
     private MyFrame frame;
-    
+
     private JTextField inputStID = new JTextField(20);
     private JTextField inputBookID = new JTextField(20);
     private JTextArea loanInfoTextArea = new JTextArea(15,40);
-    
+
     private JButton clearButton = new JButton("Clear");
     private JButton loanButton = new JButton("대출");
     private JButton cancelButton = new JButton("취소");
@@ -30,7 +30,6 @@ public class LoanPanel extends JPanel implements ActionListener
         BorderLayout bl = new BorderLayout(5,5);
         this.setLayout(bl);
 
-        // 입력 패널
         JPanel inputPanel = new JPanel();
 
         JLabel stID = new JLabel("학번");
@@ -42,41 +41,40 @@ public class LoanPanel extends JPanel implements ActionListener
         inputPanel.add(bookID);
         inputPanel.add(inputBookID);
 
-        //대출 확인/취소 패널
         JPanel checkInfoPanel = new JPanel();
 
         checkInfoPanel.add(loanButton);
         checkInfoPanel.add(cancelButton);
 
-        //대출 정보 출력 패널
         JPanel loanInfoPanel = new JPanel();
         JLabel loanInfoLabel = new JLabel("대출 정보");
         loanInfoPanel.add(loanInfoLabel);
-        
+
         loanInfoPanel.add(loanInfoTextArea);
         loanInfoPanel.add(clearButton);
-        //리스너 등록
+
         clearButton.addActionListener(this);
         loanButton.addActionListener(this);
         cancelButton.addActionListener(new PanelChangeListener(frame, "main"));
-        
+
         this.add(checkInfoPanel,bl.CENTER);
         this.add(loanInfoPanel,bl.SOUTH);
         this.add(inputPanel,bl.NORTH);
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 버튼 클릭 시 동작을 처리하는 메소드
+     * 대출 버튼은 책을 대출하고 결과 메시지를 출력하며, Clear 버튼은 출력 영역을 비운다.
      *
-     * @param  y  메소드의 샘플 파라미터
+     * @param e : 대출, 취소, Clear 버튼 중 하나가 클릭되었을 때 발생하는 이벤트
      */
     public void actionPerformed(ActionEvent e)
     {
         JButton button = (JButton)e.getSource();
-        
+
         String stID = inputStID.getText();
         int bookID = Integer.parseInt(inputBookID.getText());
-        
+
         if(button == cancelButton){
             frame.showPanel("main");
         } else if(button == loanButton){

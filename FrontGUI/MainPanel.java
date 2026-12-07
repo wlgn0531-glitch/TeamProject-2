@@ -4,7 +4,7 @@ import javax.swing.*;
 import java.awt.*;
 
 /**
- * MainPanel 클래스의 설명을 작성하세요.
+ * 메인 화면 패널
  *
  * @author (202332029정지후,202332006정준영)
  * @version (2026/12/08)

@@ -28,6 +28,7 @@ public class Book implements Comparable
     /**
      * Book 객체를 출력하는 메소드
      *
+     *  @return    String 책 정보
      */
     public String display()
     {

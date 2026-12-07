@@ -46,31 +46,46 @@ public class NewLibMS
         Book borrowedBook = bookDB.search(bookID);
         User borrower = userDB.search(userID);
 
-        boolean resultBook = borrowedBook.check();
-        boolean resultUser = borrower.checkMaxLoan();
+        if(borrower != null && borrowedBook != null){
+            borrowedBook.display();
+            borrower.display();
 
-        if(resultBook == false && resultUser==false){
-            System.out.println("책과 이용자 모두 대출 불가능한 상태입니다!\n");
+            boolean resultBook = borrowedBook.check();
+            boolean resultUser = borrower.checkMaxLoan();
+
+            if(resultBook == false && resultUser==false){
+                message += "책과 이용자 모두 대출 불가능한 상태입니다!\n";
+            }
+            else if(resultBook == true && resultUser == false){
+                message += "이용자가 대출 불가능한 상태입니다!\n";
+            }
+            else if(resultBook == false && resultUser == true){
+                message += "책이 대출 불가능한 상태입니다!\n";
+            }
+            else{
+                Loan loan = new Loan(borrower, borrowedBook);
+
+                loan.connect(borrowedBook,borrower);            
+                borrowedBook.connect(loan);
+                borrower.connect(loan);
+
+                loanDB.addLoan(loan);
+
+                message += borrowedBook.display() + 
+                "\n" + borrower.display() +
+                "\n" + loan.display() + 
+                "\n<<대출이 완료되었습니다>>\n----------------------------\n";
+
+            }
         }
-        else if(resultBook == true && resultUser == false){
-            System.out.println("이용자가 대출 불가능한 상태입니다!\n");
+        else if(borrower == null && borrowedBook != null){
+            message += "이용자를 찾을 수 없음!\n";
         }
-        else if(resultBook == false && resultUser == true){
-            System.out.println("책이 대출 불가능한 상태입니다!\n");
+        else if(borrower != null && borrowedBook == null){
+            message += "책을 찾을 수 없음!\n";
         }
-        else{
-            Loan loan = new Loan(borrower, borrowedBook);
-
-            loan.connect(borrowedBook,borrower);            
-            borrowedBook.connect(loan);
-            borrower.connect(loan);
-
-            loanDB.addLoan(loan);
-
-            message += borrowedBook.display() + 
-            "\n" + borrower.display() +
-            "\n" + loan.display() + 
-            "\n<<대출이 완료되었습니다>>\n----------------------------\n";
+        else if(borrower == null && borrowedBook == null){
+            message += "이용자와 책을 찾을 수 없음!\n";
         }
     }
 
@@ -118,7 +133,7 @@ public class NewLibMS
         message = "";
         Book returnedBook = bookDB.search(bookID);
         if(returnedBook.loanData == null){
-            System.out.println("대출 중인 책이 아님!\n");
+            message += "대출 중인 책이 아님!\n";
         }else{
             Loan loanData = returnedBook.loanData;
             User returner = loanData.borrower;
@@ -231,22 +246,12 @@ public class NewLibMS
         if(borrower != null && borrowedBook != null){
             borrowedBook.display();
             borrower.display();
-        }
-        else if(borrower == null && borrowedBook != null){
-            System.out.println("이용자를 찾을 수 없음!");
-        }
-        else if(borrower != null && borrowedBook == null){
-            System.out.println("책을 찾을 수 없음!");
-        }
-        else if(borrower == null && borrowedBook == null){
-            System.out.println("이용자와 책을 찾을 수 없음!");
-        }
-        else{
+
             boolean resultBook = borrowedBook.check();
             boolean resultUser = borrower.checkMaxLoan();
 
             if(resultBook == false && resultUser==false){
-                System.out.println("책과 이용자 모두 대출 불가능한 상태입니다!");
+                System.out.println("책과 이용자 모두 대출 불가능한 상태입니다!\n");
             }
             else if(resultBook == true && resultUser == false){
                 System.out.println("이용자가 대출 불가능한 상태입니다!");
@@ -259,7 +264,7 @@ public class NewLibMS
 
                 borrowedBook.connect(loan);
                 loan.connect(borrowedBook,borrower);
-                
+
                 borrower.connect(loan);
 
                 loan.setLongTermBorrowBookDueDate();
@@ -272,6 +277,15 @@ public class NewLibMS
                 loanDB.addLoan(loan);
             }
         }
+        else if(borrower == null && borrowedBook != null){
+            System.out.println("이용자를 찾을 수 없음!");
+        }
+        else if(borrower != null && borrowedBook == null){
+            System.out.println("책을 찾을 수 없음!");
+        }
+        else if(borrower == null && borrowedBook == null){
+            System.out.println("이용자와 책을 찾을 수 없음!");
+        }
     }
 
     /**
@@ -283,5 +297,4 @@ public class NewLibMS
     {
         return message;
     }
-
 }

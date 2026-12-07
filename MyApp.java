@@ -1,9 +1,9 @@
 import FrontGUI.*;
 /**
- * MyApp 클래스의 설명을 작성하세요.
+ * 도서관 자동 대출/반납 프로그램의 실행 클래스
  *
- * @author (작성자 이름)
- * @version (버전 번호 또는 작성한 날짜)
+ * @author (202332029정지후,202332006정준영)
+ * @version (2026/12/08)
  */
 public class MyApp
 {

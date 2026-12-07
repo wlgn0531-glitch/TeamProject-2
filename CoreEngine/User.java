@@ -29,6 +29,7 @@ public class User
     /**
      * User객체를 출력하는 메소드
      *
+     * @return    String  user객체 정보
      */
     public String display()
     {

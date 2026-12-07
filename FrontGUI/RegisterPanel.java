@@ -5,7 +5,7 @@ import java.awt.*;
 import javax.swing.JButton;
 
 /**
- * RegisterPanel 클래스의 설명을 작성하세요.
+ * 이용자 또는 책 신규 등록 패널
  *
  * @author (202332029정지후,202332006정준영)
  * @version (2026/12/08)
@@ -24,7 +24,6 @@ public class RegisterPanel extends JPanel
         this.setLayout(bl);
         GridLayout gl = new GridLayout(1,2,10,10);
         
-        //등록 버튼 패널
         JPanel registerPanel = new JPanel(gl);
         
         JButton registerBookButton = new JButton("신규 책 등록");
@@ -36,7 +35,6 @@ public class RegisterPanel extends JPanel
         registerPanel.add(registerBookButton);
         registerPanel.add(registerUserButton);
         
-        //취소 패널
         JPanel cancelPanel = new JPanel();
         JButton cancelButton = new JButton("취소");
         
