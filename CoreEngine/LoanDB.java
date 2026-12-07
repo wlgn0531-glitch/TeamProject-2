@@ -3,13 +3,13 @@ import java.util.HashMap;
 /**
  * 대출 객체를 저장하는 클래스.
  *
- * @author (2023320012 강성하,202332010박성준,202332029정지후,202332006정준영)
- * @version (2026/11/29)
+ * @author (202332029정지후,202332006정준영)
+ * @version (2026/12/08)
  */
 public class LoanDB
 {   
     private HashMap<Integer,Loan> db;
-
+    
     /**
      * 대출 객체를 저장할 데이터베이스를 초기화하는 메소드
      *
@@ -41,10 +41,9 @@ public class LoanDB
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 대출DB에서 대출객체를 삭제하는 메소드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @param  bookID : 삭제할 대출객체의 책 고유번호
      */
     public void deleteLoan(int bookID)
     {

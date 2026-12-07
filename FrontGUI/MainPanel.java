@@ -6,8 +6,8 @@ import java.awt.*;
 /**
  * MainPanel 클래스의 설명을 작성하세요.
  *
- * @author (작성자 이름)
- * @version (버전 번호 또는 작성한 날짜)
+ * @author (202332029정지후,202332006정준영)
+ * @version (2026/12/08)
  */
 public class MainPanel extends JPanel
 {   

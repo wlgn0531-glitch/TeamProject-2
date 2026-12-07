@@ -5,13 +5,13 @@ import java.util.HashMap;
 /**
  * 이용자 객체를 저장하는 클래스
  *
- * @author (2023320012 강성하,202332010박성준,202332029정지후,202332006정준영)
- * @version (2026/11/29)
+ * @author (202332029정지후,202332006정준영)
+ * @version (2026/12/08)
  */
 public class UserDB
 {
     private HashMap<String, User> db;
-
+    
     /**
      * 이용자를 저장할 데이터베이스를 초기화하는 메소드
      *

@@ -5,10 +5,10 @@ import javax.swing.*;
 import java.awt.*;
 
 /**
- * MyFrame 클래스의 설명을 작성하세요.
+ * GUI 메인 프레임
  *
- * @author (작성자 이름)
- * @version (버전 번호 또는 작성한 날짜)
+ * @author (202332029정지후,202332006정준영)
+ * @version (2026/12/08)
  */
 public class MyFrame extends JFrame
 {   
@@ -21,7 +21,7 @@ public class MyFrame extends JFrame
     public MyFrame()
     {       
         this.setTitle("자동 대출／반납기");
-        this.setSize(750,400);
+        this.setSize(1000,600);
 
         BorderLayout bl = new BorderLayout(10,50);
         this.setLayout(bl);
@@ -53,10 +53,9 @@ public class MyFrame extends JFrame
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * GUI에 연결되어 있는 newLibMS를 반환하는 메소드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @return    NewLibMS : 연결되어 있는 newLibMS
      */
     public NewLibMS getLibrary()
     {
