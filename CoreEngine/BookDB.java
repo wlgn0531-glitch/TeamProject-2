@@ -91,10 +91,8 @@ public class BookDB
     public String displayOnLoanBook()
     {   
         String message = "";
-        Iterator<Book> it = db.iterator();
         updateAllBooksOnLoan = false;
-        while(it.hasNext()){
-            Book book = it.next();
+        for(Book book : db){
             boolean checkResult = book.check();
             if(checkResult == false){
                 message += book.display() + "\n" + book.loanData.borrower.display()+
@@ -118,10 +116,8 @@ public class BookDB
     public String displayForLoanBook()
     {
         String message = "";
-        Iterator<Book> it = db.iterator();
         updateAllBooksOnLoan = true;
-        while(it.hasNext()){
-            Book book = it.next();
+        for(Book book : db){
             boolean checkResult = book.check();
             if(checkResult == true){
                 message += book.display() + 

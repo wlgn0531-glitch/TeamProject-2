@@ -18,6 +18,9 @@ public class User
     private ArrayList<Loan> loanList;
     /**
      * User 클래스의 객체 생성자
+     * 
+     * @param   stID : 이용자 학번
+     *          name : 이용자 이름
      */
     public User(String stID, String name)
     {
@@ -27,7 +30,7 @@ public class User
     }
 
     /**
-     * User객체를 출력하는 메소드
+     * user객체를 출력하는 메소드
      *
      * @return user객체 정보
      */

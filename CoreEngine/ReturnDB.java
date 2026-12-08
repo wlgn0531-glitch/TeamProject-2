@@ -11,7 +11,7 @@ import java.util.ArrayList;
 public class ReturnDB
 {   
     private ArrayList<Return> db;
-    
+
     /**
      * 반남 객체를 저장할 데이터베이스를 초기화하는 메소드
      *
@@ -29,5 +29,20 @@ public class ReturnDB
     public void addReturn(Return returnData)
     {
         db.add(returnData);
+    }
+
+    /**
+     * 대출과 반납의 기록을 출력하는 메소드
+     *
+     * @return    과거 대출했던 기록과 반납했던 기록
+     */
+    public String usedHistory()
+    {
+        String message = "";
+        for(Return returnData : db){
+            message += returnData.display() + "\n" +
+                        "----------------------------\n";
+        }
+        return message;
     }
 }

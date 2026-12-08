@@ -15,6 +15,9 @@ public class Loan
 
     /**
      * Loan 클래스의 객체 생성자
+     * 
+     * @param   borrower : 대출자
+     *          borrowedBook : 대출한 책
      */
     public Loan(User borrower, Book borrowedBook)
     {

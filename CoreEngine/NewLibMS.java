@@ -219,7 +219,6 @@ public class NewLibMS
 
     /**
      * 대출 가능한 책 출력
-     *
      */
     public void displayBooksForLoan()
     {   
@@ -286,6 +285,15 @@ public class NewLibMS
             message += "이용자와 책을 찾을 수 없음!\n";
         }
     }
+
+    /**
+     * 대출과 반납의 기록을 출력하는 메소드
+     */
+    public void usedHistory()
+    {
+        message = returnDB.usedHistory();
+    }
+
 
     /**
      * GUI에 표시할 메시지를 반환하는 메소드

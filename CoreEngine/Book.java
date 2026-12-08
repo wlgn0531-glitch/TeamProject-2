@@ -1,6 +1,5 @@
 package CoreEngine;
 
-
 /**
  * 책 객체의 속성과 메소드가 담겨있는 Book 클래스.
  *
@@ -16,6 +15,10 @@ public class Book implements Comparable
     Loan loanData;
     /**
      * Book 클래스의 객체 생성자
+     * 
+     * @param   bookID : 책 고유번호
+     *          title : 책 제목
+     *          author : 책 저자
      */
     public Book(int bookID, String title, String author)
     {
@@ -26,15 +29,15 @@ public class Book implements Comparable
     }
 
     /**
-     * Book 객체를 출력하는 메소드
+     * book 객체를 출력하는 메소드
      *
      *  @return  책 정보
      */
     public String display()
     {
         return "책 등록번호: " + bookID + 
-                "\n책 제목: " + title +
-                "\n저자: " + author;
+        "\n책 제목: " + title +
+        "\n저자: " + author;
     }
 
     /**
@@ -97,5 +100,18 @@ public class Book implements Comparable
         } else{
             return -1;
         }
-    }  
+    }
+
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public int sampleMethod(int y)
+    {
+        // 여기에 코드를 작성하세요
+        return y;
+    }
+
 }
