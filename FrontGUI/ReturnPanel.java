@@ -53,7 +53,7 @@ public class ReturnPanel extends JPanel implements ActionListener
 
         clearButton.addActionListener(this);
         returnButton.addActionListener(this);
-        cancelButton.addActionListener(new PanelChangeListener(frame, "main"));
+        cancelButton.addActionListener(this);
 
         this.add(inputPanel,bl.NORTH);
         this.add(returnInfoPanel,bl.SOUTH);
@@ -70,12 +70,11 @@ public class ReturnPanel extends JPanel implements ActionListener
     {
         JButton button = (JButton)e.getSource();
 
-        String bookID = inputBookID.getText();
-        int intBookID = Integer.parseInt(bookID);
-
         if(button == cancelButton){
             frame.showPanel("main");
         } else if(button == returnButton){
+            String bookID = inputBookID.getText();
+            int intBookID = Integer.parseInt(bookID);
             frame.getLibrary().returnBook(intBookID);
             returnInfoTextArea.append(frame.getLibrary().getMessage());
         } else if(button == clearButton){

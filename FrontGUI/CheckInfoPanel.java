@@ -58,7 +58,7 @@ public class CheckInfoPanel extends JPanel implements ActionListener
         checkPanel.add(backButton);
         
         updateButton.addActionListener(this);
-        backButton.addActionListener(new PanelChangeListener(frame, "main"));
+        backButton.addActionListener(this);
 
         this.add(updatePanel,bl.NORTH);
         this.add(textAreaPanel,bl.CENTER);

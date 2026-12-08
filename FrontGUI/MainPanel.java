@@ -2,6 +2,7 @@ package FrontGUI;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.*;
 
 /**
  * 메인 화면 패널
@@ -9,43 +10,69 @@ import java.awt.*;
  * @author (202332029정지후,202332006정준영)
  * @version (2026/12/08)
  */
-public class MainPanel extends JPanel
+public class MainPanel extends JPanel implements ActionListener
 {   
-    
+    MyFrame frame;
+    JButton loanButton = new JButton("대출");
+    JButton returnButton = new JButton("반납");
+    JButton registerButton = new JButton("책/이용자 등록");
+    JButton deleteButton = new JButton("책/이용자 삭제");
+    JButton checkButton = new JButton("대출 현황 조회");
+
     /**
      * MainPanel 클래스의 객체 생성자
      */
     public MainPanel(MyFrame frame)
     {   
+        this.frame = frame;
         BorderLayout bl = new BorderLayout();
         this.setLayout(bl);
         JLabel label = new JLabel("");
-        
-        JButton loanButton = new JButton("대출");
-        JButton returnButton = new JButton("반납");
-        JButton registerButton = new JButton("책/이용자 등록");
-        JButton deleteButton = new JButton("책/이용자 삭제");
-        JButton checkButton = new JButton("대출 현황 조회");
-        
-        loanButton.addActionListener(new PanelChangeListener(frame, "loan"));
-        returnButton.addActionListener(new PanelChangeListener(frame, "return"));
-        deleteButton.addActionListener(new PanelChangeListener(frame, "delete"));
-        registerButton.addActionListener(new PanelChangeListener(frame, "register"));
-        checkButton.addActionListener(new PanelChangeListener(frame, "check"));
-        
+
+
+        loanButton.addActionListener(this);
+        returnButton.addActionListener(this);
+        deleteButton.addActionListener(this);
+        registerButton.addActionListener(this);
+        checkButton.addActionListener(this);
+
         GridLayout gl = new GridLayout(1,5,10,10);
         JPanel buttonPanel = new JPanel(gl);
-        
+
         buttonPanel.setBorder(BorderFactory.createEmptyBorder(50, 50, 50, 50));
-        
+
         buttonPanel.add(loanButton);
         buttonPanel.add(returnButton);
         buttonPanel.add(registerButton);
         buttonPanel.add(deleteButton);
         buttonPanel.add(checkButton);
-        
+
         buttonPanel.setBackground(Color.ORANGE);
         this.add(label,bl.NORTH);
         this.add(buttonPanel,bl.CENTER);
     }
+
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public void actionPerformed(ActionEvent e)
+    {
+        JButton button = (JButton)e.getSource();
+        
+        if(button == loanButton){
+            frame.showPanel("loan");
+        } else if(button == returnButton){
+            frame.showPanel("return");
+        } else if(button == deleteButton){
+            frame.showPanel("delete");
+        } else if(button == registerButton){
+            frame.showPanel("register");
+        } else if(button == checkButton){
+            frame.showPanel("check");
+        }
+    }
+
 }

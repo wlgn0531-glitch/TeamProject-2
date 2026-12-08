@@ -58,7 +58,7 @@ public class LoanPanel extends JPanel implements ActionListener
         longLoanButton.addActionListener(this);
         clearButton.addActionListener(this);
         loanButton.addActionListener(this);
-        cancelButton.addActionListener(new PanelChangeListener(frame, "main"));
+        cancelButton.addActionListener(this);
         
         this.add(checkInfoPanel,bl.CENTER);
         this.add(loanInfoPanel,bl.SOUTH);
@@ -75,16 +75,17 @@ public class LoanPanel extends JPanel implements ActionListener
     {
         JButton button = (JButton)e.getSource();
 
-        String stID = inputStID.getText();
-        int bookID = Integer.parseInt(inputBookID.getText());
-
         if(button == cancelButton){
             frame.showPanel("main");
         }
         else if(button == longLoanButton){
+            String stID = inputStID.getText();
+            int bookID = Integer.parseInt(inputBookID.getText());
             frame.getLibrary().longTermBorrowBook(stID,bookID);
             loanInfoTextArea.append(frame.getLibrary().getMessage());
         } else if(button == loanButton){
+            String stID = inputStID.getText();
+            int bookID = Integer.parseInt(inputBookID.getText());
             frame.getLibrary().borrowBook(stID,bookID);
             loanInfoTextArea.append(frame.getLibrary().getMessage());
         } else if(button == clearButton){
