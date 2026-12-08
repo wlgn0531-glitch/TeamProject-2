@@ -289,9 +289,9 @@ public class NewLibMS
     /**
      * 대출과 반납의 기록을 출력하는 메소드
      */
-    public void usedHistory()
+    public String usedHistory()
     {
-        message = returnDB.usedHistory();
+        return message = returnDB.usedHistory();
     }
 
 

@@ -60,7 +60,8 @@ public class HistoryPanel extends JPanel implements ActionListener
         if(button == cancelButton){
             frame.showPanel("main");
         } else if(button == updateButton){
-            
+            frame.getLibrary().usedHistory();
+            historyTextArea.append(frame.getLibrary().getMessage());
         } else if(button == clearButton){
             historyTextArea.setText("");
         }

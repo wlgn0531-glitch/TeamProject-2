@@ -40,8 +40,8 @@ public class ReturnDB
     {
         String message = "";
         for(Return returnData : db){
-            message += returnData.display() + "\n" +
-                        "----------------------------\n";
+            message += returnData.display() + "\n" ;
+                        
         }
         return message;
     }

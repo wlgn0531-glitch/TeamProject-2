@@ -40,7 +40,7 @@ public class Return
     public String display()
     {
         return returnedBook.display() +
-        "대출일시 : " + loanDate + "\n" +
+        "\n대출일시 : " + loanDate + "\n" +
         "반납일시 : " + returnDate + "\n" +
         returner.display() + "\n" +
         "반납유형 : " + this.returnOverdueMessage() + "\n" +
@@ -54,7 +54,7 @@ public class Return
      */
     public String returnOverdueMessage()
     {
-        if(this.overdue != false){
+        if(this.overdue != true){
             return "정상반납";
         }
         else{
