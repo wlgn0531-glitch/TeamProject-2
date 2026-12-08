@@ -29,7 +29,7 @@ public class User
     /**
      * User객체를 출력하는 메소드
      *
-     * @return    String  user객체 정보
+     * @return user객체 정보
      */
     public String display()
     {
@@ -40,7 +40,7 @@ public class User
     /**
      * 이용자가 대출 가능한지 알려주는 메소드
      *
-     * @return  boolean : 이용자가 대출 가능하다면 true 그렇지 않다면 false
+     * @return  이용자가 대출 가능하다면 true 그렇지 않다면 false
      */
     public boolean checkMaxLoan()
     {
@@ -50,7 +50,7 @@ public class User
     /**
      * 대출한 책이 없는지 확인하는 메소드
      *
-     * @return    boolean : 대출한 책이 없다면 true 있다면 false
+     * @return  대출한 책이 없다면 true 있다면 false
      */
     public boolean emptyLoanCheck()
     {
@@ -61,7 +61,7 @@ public class User
     /**
      * 이용자의 학번을 반환하는 메소드
      *
-     * @return   이용자의 학번
+     * @return  이용자의 학번
      */
     public String getStID()
     {
@@ -73,9 +73,9 @@ public class User
      *
      * @param  loan : 링크할 대출 객체
      */
-    public void connect(Loan loan)
+    public void connect(Loan loanData)
     {
-        loanList.add(loan);
+        loanList.add(loanData);
     }
 
     /**
@@ -93,9 +93,9 @@ public class User
      * 대출 객체와 링크를 끊는 메소드
      *
      */
-    public void disconnect(Loan loan)
+    public void disconnect(Loan loanData)
     {
-        loanList.remove(loan);
+        loanList.remove(loanData);
     }
 
 }

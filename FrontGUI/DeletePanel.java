@@ -13,8 +13,8 @@ public class DeletePanel extends JPanel implements ActionListener
 {
     private MyFrame frame;
     
-    JButton registerBookButton = new JButton("책 삭제");
-    JButton registerUserButton = new JButton("이용자 삭제");
+    JButton deleteBookButton = new JButton("책 삭제");
+    JButton deleteUserButton = new JButton("이용자 삭제");
     JButton cancelButton = new JButton("취소");
     /**
      * DeletePanel 클래스의 객체 생성자
@@ -27,16 +27,14 @@ public class DeletePanel extends JPanel implements ActionListener
         this.setLayout(bl);
         GridLayout gl = new GridLayout(1,2,10,10);
         
-        //삭제 버튼 패널
         JPanel optionPanel = new JPanel(gl);
         
-        registerBookButton.addActionListener(this);
-        registerUserButton.addActionListener(this);
+        deleteBookButton.addActionListener(this);
+        deleteUserButton.addActionListener(this);
 
-        optionPanel.add(registerBookButton);
-        optionPanel.add(registerUserButton);
+        optionPanel.add(deleteBookButton);
+        optionPanel.add(deleteUserButton);
         
-        //취소 패널
         JPanel cancelPanel = new JPanel();
         
         cancelPanel.add(cancelButton);
@@ -58,9 +56,9 @@ public class DeletePanel extends JPanel implements ActionListener
     {
         JButton button = (JButton)e.getSource();
 
-        if(button == registerBookButton){
+        if(button == deleteBookButton){
             frame.showPanel("registerBook");
-        } else if(button == registerUserButton){
+        } else if(button == deleteUserButton){
             frame.showPanel("registerUser");
         } else if(button == cancelButton){
             frame.showPanel("main");

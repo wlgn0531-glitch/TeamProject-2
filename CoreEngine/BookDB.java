@@ -42,7 +42,7 @@ public class BookDB
     /**
      * bookID를 할당하는 메소드
      *
-     * @return    int : 등록할 책에 부여할 책 등록번호
+     * @return  등록할 책에 부여할 책 등록번호
      */
     public int getNewID()
     {
@@ -113,7 +113,7 @@ public class BookDB
     /**
      * 대출 가능한 책 출력
      *
-     * @return    대출 가능한 책 목록 또는 해당하는 책 없음 메시지
+     * @return    String 대출 가능한 책 목록 또는 해당하는 책 없음 메시지
      */
     public String displayForLoanBook()
     {

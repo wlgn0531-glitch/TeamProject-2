@@ -33,7 +33,7 @@ public class LoanDB
      * 책 등록번호로 링크된 대출객체를 찾음
      *
      * @param  bookID 대출된 도서의 책 등록번호
-     * @return Loan   대출된 도서와 링크된 대출객체
+     * @return  대출된 도서와 링크된 대출객체
      */
     public Loan search(int bookID)
     {

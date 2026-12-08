@@ -28,7 +28,7 @@ public class Book implements Comparable
     /**
      * Book 객체를 출력하는 메소드
      *
-     *  @return    String 책 정보
+     *  @return  책 정보
      */
     public String display()
     {
@@ -40,7 +40,7 @@ public class Book implements Comparable
     /**
      * 책이 대출 가능한지 알려주는 메소드
      *
-     * @return  boolean : 책이 대출 가능하다면 true 그렇지 않다면 false
+     * @return  책이 대출 가능하다면 true 그렇지 않다면 false
      */
     public boolean check()
     {
@@ -53,7 +53,7 @@ public class Book implements Comparable
     /**
      * 책의 등록번호를 반환하는 메소드
      *
-     * @return    int : 책 등록번호
+     * @return  책 등록번호
      */
     public int getBookID()
     {
@@ -83,13 +83,13 @@ public class Book implements Comparable
      * TreeSet의 정렬을 NewLibMS에 맞게 Override 메소드
      *
      * @param  obj : 비교할 책 객체
-     * @return    int : 비교할 책 객체의 고유번호와 현재 책 고유번호를 비교하여
+     * @return  비교할 책 객체의 고유번호와 현재 책 고유번호를 비교하여
      *                  같으면 0, 현재 책 객체의 고유번호가 
      *                  비교할 책 객체의 고유번호보다 더 높으면 1, 낮으면 -1을 반환
      */
-    public int compareTo(Object obj)
+    public int compareTo(Object otherBook)
     {
-        Book book = (Book)obj;
+        Book book = (Book)otherBook;
         if(book.bookID == this.bookID){
             return 0;
         } else if(book.bookID < this.bookID){
@@ -98,6 +98,4 @@ public class Book implements Comparable
             return -1;
         }
     }  
-    
-
 }

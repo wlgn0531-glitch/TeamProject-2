@@ -65,17 +65,16 @@ public class NewLibMS
             else{
                 Loan loan = new Loan(borrower, borrowedBook);
 
-                loan.connect(borrowedBook,borrower);            
                 borrowedBook.connect(loan);
+                loan.connect(borrowedBook,borrower);            
                 borrower.connect(loan);
-
-                loanDB.addLoan(loan);
 
                 message += borrowedBook.display() + 
                 "\n" + borrower.display() +
                 "\n" + loan.display() + 
                 "\n<<대출이 완료되었습니다>>\n----------------------------\n";
 
+                loanDB.addLoan(loan);
             }
         }
         else if(borrower == null && borrowedBook != null){
@@ -139,7 +138,7 @@ public class NewLibMS
             User returner = loanData.borrower;
             boolean overdue = loanData.checkOverdue();
 
-            if(overdue){
+            if(overdue == true){
                 long overdueDays = loanData.getOverdueDays();
                 returner.setBan(overdueDays);
             }
@@ -291,7 +290,7 @@ public class NewLibMS
     /**
      * GUI에 표시할 메시지를 반환하는 메소드
      *
-     * @return    String : GUI에 표시할 메시지
+     * @return  GUI에 표시할 메시지
      */
     public String getMessage()
     {

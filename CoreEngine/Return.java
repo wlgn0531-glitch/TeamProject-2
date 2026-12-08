@@ -19,14 +19,14 @@ public class Return
     /**
      * Return 클래스의 객체 생성자
      */
-    public Return(Loan loan)
+    public Return(Loan loanData)
     {
         this.returnDate = LocalDate.now();
-        this.returnBook = loan.borrowedBook;
-        this.returnUser = loan.borrower;
-        this.loanDate = loan.getLoanDate();
-        if(loan.checkOverdue()){
-            this.overdue = loan.checkOverdue();
+        this.returnBook = loanData.borrowedBook;
+        this.returnUser = loanData.borrower;
+        this.loanDate = loanData.getLoanDate();
+        if(loanData.checkOverdue()){
+            this.overdue = loanData.checkOverdue();
         }
     } 
 }

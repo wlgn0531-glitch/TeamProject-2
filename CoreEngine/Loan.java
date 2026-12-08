@@ -28,7 +28,7 @@ public class Loan
     /**
      * loan객체를 출력하는 메소드
      *
-     * @return    String loan객체 정보
+     * @return  loan객체 정보
      */
     public String display()
     {
@@ -42,16 +42,16 @@ public class Loan
      * @param  borrowedBook 링크시킬 대출 객체
      *         borrower 링크시킬 이용자 객체
      */
-    public void connect(Book book, User user)
+    public void connect(Book borrowedBook, User borrower)
     {
-        this.borrower = user;
-        this.borrowedBook = book;
+        this.borrower = borrower;
+        this.borrowedBook = borrowedBook;
     }
 
     /**
      * 반납의 연체여부를 확인하는 메서드
      *
-     * @return    boolean 연체여부
+     * @return  연체여부
      */
     public boolean checkOverdue()
     {
@@ -67,7 +67,7 @@ public class Loan
     /**
      * 연체일수를 계산하는 메서드
      *
-     * @return    int : 연체일수
+     * @return  연체일수
      */
     public long getOverdueDays()
     {
@@ -80,7 +80,7 @@ public class Loan
     /**
      * 대출한 날짜를 반환하는 메소드
      *
-     * @return    LocalDate : 대출한 날짜
+     * @return  대출한 날짜
      */
     public LocalDate getLoanDate()
     {

@@ -25,7 +25,7 @@ public class UserDB
      * 이용자를 찾는 메소드
      *
      * @param  stID : 찾을 이용자의 학번
-     * @return User : 찾은 이용자
+     * @return 찾은 이용자
      */
     public User search(String stID)
     {
@@ -36,7 +36,7 @@ public class UserDB
      * 이용자DB에 이미 이용자가 있는지 확인하는 메소드
      *
      * @param  stID 새로 추가하려고 하는 이용자의 학번
-     * @return    boolean : 이용자 등록 여부
+     * @return 이용자 등록 여부
      */
     public boolean contains(String stID)
     {
