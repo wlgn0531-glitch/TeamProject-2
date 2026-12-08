@@ -36,6 +36,7 @@ public class MyFrame extends JFrame
         RegisterBookPanel rbPanel = new RegisterBookPanel(this);
         RegisterUserPanel ruPanel = new RegisterUserPanel(this);
         CheckInfoPanel checkInfoPanel = new CheckInfoPanel(this);
+        HistoryPanel historyPanel = new HistoryPanel(this);
 
         space.add(mainPanel, "main");
         space.add(loanPanel, "loan");
@@ -47,6 +48,7 @@ public class MyFrame extends JFrame
         space.add(rbPanel, "registerBook");
         space.add(ruPanel, "registerUser");
         space.add(checkInfoPanel, "check");
+        space.add(historyPanel, "history");
 
         this.add(space);
         this.setVisible(true);

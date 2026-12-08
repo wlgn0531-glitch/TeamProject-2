@@ -18,7 +18,7 @@ public class MainPanel extends JPanel implements ActionListener
     JButton registerButton = new JButton("책/이용자 등록");
     JButton deleteButton = new JButton("책/이용자 삭제");
     JButton checkButton = new JButton("대출 현황 조회");
-
+    JButton historyButton = new JButton("대출/반납 기록 조회");
     /**
      * MainPanel 클래스의 객체 생성자
      */
@@ -36,7 +36,7 @@ public class MainPanel extends JPanel implements ActionListener
         registerButton.addActionListener(this);
         checkButton.addActionListener(this);
 
-        GridLayout gl = new GridLayout(1,5,10,10);
+        GridLayout gl = new GridLayout(2,2,10,10);
         JPanel buttonPanel = new JPanel(gl);
 
         buttonPanel.setBorder(BorderFactory.createEmptyBorder(50, 50, 50, 50));
@@ -46,6 +46,7 @@ public class MainPanel extends JPanel implements ActionListener
         buttonPanel.add(registerButton);
         buttonPanel.add(deleteButton);
         buttonPanel.add(checkButton);
+        buttonPanel.add(historyButton);
 
         buttonPanel.setBackground(Color.ORANGE);
         this.add(label,bl.NORTH);
@@ -73,6 +74,8 @@ public class MainPanel extends JPanel implements ActionListener
             frame.showPanel("register");
         } else if(button == checkButton){
             frame.showPanel("check");
+        } else if(button == historyButton){
+            frame.showPanel("history");
         }
         
     }
