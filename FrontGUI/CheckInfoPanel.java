@@ -8,7 +8,7 @@ import java.awt.event.*;
  * 대출 현황 조회 화면 패널 클래스
  * 대출 중인 책과 대출 가능한 책의 목록을 나란히 보여주고, 새로고침 버튼으로 최신 상태를 갱신한다.
  *
- * @author (202332029정지후,202332006정준영)
+ * @author (202332029정지후,202332006정준영,2024320049박동규)
  * @version (2026/12/08)
  */
 public class CheckInfoPanel extends JPanel implements ActionListener

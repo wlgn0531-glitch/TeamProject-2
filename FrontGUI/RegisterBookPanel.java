@@ -5,10 +5,10 @@ import java.awt.*;
 import java.awt.event.*;
 
 /**
- * RegisterBookPanel 클래스의 설명을 작성하세요.
+ * 신규 책을 등록하는 패널
  *
- * @author (작성자 이름)
- * @version (버전 번호 또는 작성한 날짜)
+ * @author (202332029정지후,202332006정준영,2024320049박동규)
+ * @version (2026/12/08)
  */
 public class RegisterBookPanel extends JPanel implements ActionListener
 {
@@ -70,10 +70,9 @@ public class RegisterBookPanel extends JPanel implements ActionListener
     }
     
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
-     *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * 버튼 클릭시 동작을 처리하는 메소드
+     * 
+     * @param e : 등록, 취소, Clear 버튼 중 하나가 클릭되었을 때 발생하는 이벤트
      */
     public void actionPerformed(ActionEvent e)
     {

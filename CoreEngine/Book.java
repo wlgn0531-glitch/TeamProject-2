@@ -5,7 +5,7 @@ package CoreEngine;
  * 책 객체의 속성과 메소드가 담겨있는 Book 클래스.
  *
  *
- * @author (202332029정지후,202332006정준영)
+ * @author (202332029정지후,202332006정준영,2024320049박동규)
  * @version (2026/12/08)
  */
 public class Book implements Comparable

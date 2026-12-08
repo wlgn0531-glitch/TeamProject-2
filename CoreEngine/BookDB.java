@@ -5,7 +5,7 @@ import java.util.Iterator;
 /**
  * 책 객체를 저장하는 클래스.
  *
- * @author (202332029정지후,202332006정준영)
+ * @author (202332029정지후,202332006정준영,2024320049박동규)
  * @version (2026/12/08)
  */
 public class BookDB

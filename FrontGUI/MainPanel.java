@@ -7,7 +7,7 @@ import java.awt.event.*;
 /**
  * 메인 화면 패널
  *
- * @author (202332029정지후,202332006정준영)
+ * @author (202332029정지후,202332006정준영,2024320049박동규)
  * @version (2026/12/08)
  */
 public class MainPanel extends JPanel implements ActionListener
@@ -53,10 +53,11 @@ public class MainPanel extends JPanel implements ActionListener
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 버튼 클릭 시 동작을 처리하는 메소드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @param e : 대출, 반납, 책/이용자 삭제, 책/이용자 등록, 현황 조회 버튼 중
+     * 하나가 클릭되었을 때 발생하는 이벤트
+     * 
      */
     public void actionPerformed(ActionEvent e)
     {
@@ -73,6 +74,6 @@ public class MainPanel extends JPanel implements ActionListener
         } else if(button == checkButton){
             frame.showPanel("check");
         }
+        
     }
-
 }

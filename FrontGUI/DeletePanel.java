@@ -4,10 +4,10 @@ import javax.swing.*;
 import java.awt.*;
 
 /**
- * DeletePanel 클래스의 설명을 작성하세요.
+ * 이용자 또는 책 신규 삭제 패널
  *
- * @author (작성자 이름)
- * @version (버전 번호 또는 작성한 날짜)
+ * @author (202332029정지후,202332006정준영,2024320049박동규)
+ * @version (2026/12/08)
  */
 public class DeletePanel extends JPanel implements ActionListener
 {
@@ -38,7 +38,6 @@ public class DeletePanel extends JPanel implements ActionListener
         
         //취소 패널
         JPanel cancelPanel = new JPanel();
-        JButton cancelButton = new JButton("취소");
         
         cancelPanel.add(cancelButton);
         cancelButton.addActionListener(this);

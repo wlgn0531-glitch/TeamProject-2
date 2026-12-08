@@ -7,7 +7,7 @@ import java.awt.*;
 /**
  * GUI 메인 프레임
  *
- * @author (202332029정지후,202332006정준영)
+ * @author (202332029정지후,202332006정준영,2024320049박동규)
  * @version (2026/12/08)
  */
 public class MyFrame extends JFrame
