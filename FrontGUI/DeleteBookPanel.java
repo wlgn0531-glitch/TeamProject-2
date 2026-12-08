@@ -51,7 +51,7 @@ public class DeleteBookPanel extends JPanel implements ActionListener
         JLabel deleteInfoLabel = new JLabel("삭제 정보");
         deleteInfoPanel.add(deleteInfoLabel);
     
-        deleteInfoPanel.add(deleteInfoTextArea);
+        deleteInfoPanel.add(new JScrollPane(deleteInfoTextArea));
         deleteInfoPanel.add(clearButton);
         
         //리스너 등록

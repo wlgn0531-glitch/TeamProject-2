@@ -52,7 +52,7 @@ public class LoanPanel extends JPanel implements ActionListener
         JLabel loanInfoLabel = new JLabel("대출 정보");
         loanInfoPanel.add(loanInfoLabel);
         
-        loanInfoPanel.add(loanInfoTextArea);
+        loanInfoPanel.add(new JScrollPane(loanInfoTextArea));
         loanInfoPanel.add(clearButton);
         
         longLoanButton.addActionListener(this);

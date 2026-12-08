@@ -44,10 +44,10 @@ public class CheckInfoPanel extends JPanel implements ActionListener
         JPanel gridRightPanel = new JPanel(new BorderLayout(5,5));
 
         gridLeftPanel.add(onLoanLabel,BorderLayout.NORTH);
-        gridLeftPanel.add(onLoanTextArea,BorderLayout.CENTER);
+        gridLeftPanel.add(new JScrollPane(onLoanTextArea),BorderLayout.CENTER);
 
         gridRightPanel.add(forLoanLabel,BorderLayout.NORTH);
-        gridRightPanel.add(forLoanTextArea,BorderLayout.CENTER);
+        gridRightPanel.add(new JScrollPane(forLoanTextArea),BorderLayout.CENTER);
 
         textAreaPanel.add(gridLeftPanel);
         textAreaPanel.add(gridRightPanel);

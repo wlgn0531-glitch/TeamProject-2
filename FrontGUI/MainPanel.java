@@ -18,7 +18,7 @@ public class MainPanel extends JPanel implements ActionListener
     JButton registerButton = new JButton("책/이용자 등록");
     JButton deleteButton = new JButton("책/이용자 삭제");
     JButton checkButton = new JButton("대출 현황 조회");
-    JButton historyButton = new JButton("대출/반납 기록 조회");
+    JButton historyButton = new JButton("이전 대출 기록 조회");
     /**
      * MainPanel 클래스의 객체 생성자
      */
@@ -35,6 +35,7 @@ public class MainPanel extends JPanel implements ActionListener
         deleteButton.addActionListener(this);
         registerButton.addActionListener(this);
         checkButton.addActionListener(this);
+        historyButton.addActionListener(this);
 
         GridLayout gl = new GridLayout(2,2,10,10);
         JPanel buttonPanel = new JPanel(gl);

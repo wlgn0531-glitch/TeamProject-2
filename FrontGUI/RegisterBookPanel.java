@@ -56,7 +56,7 @@ public class RegisterBookPanel extends JPanel implements ActionListener
         JLabel registerInfoLabel = new JLabel("등록 정보");
         registerInfoPanel.add(registerInfoLabel);
     
-        registerInfoPanel.add(registerInfoTextArea);
+        registerInfoPanel.add(new JScrollPane(registerInfoTextArea));
         registerInfoPanel.add(clearButton);
         
         //리스너 등록

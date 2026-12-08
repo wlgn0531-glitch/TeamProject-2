@@ -5,6 +5,7 @@ import javax.swing.*;
 import javax.swing.JTextField;
 import java.awt.BorderLayout;
 import java.awt.event.*;
+import javax.swing.JScrollPane;
 
 /**
  * 반납 화면 패널
@@ -48,7 +49,7 @@ public class ReturnPanel extends JPanel implements ActionListener
 
         returnInfoPanel.add(returnInfoLabel);
 
-        returnInfoPanel.add(returnInfoTextArea);
+        returnInfoPanel.add(new JScrollPane(returnInfoTextArea));
         returnInfoPanel.add(clearButton);
 
         clearButton.addActionListener(this);

@@ -57,9 +57,9 @@ public class DeletePanel extends JPanel implements ActionListener
         JButton button = (JButton)e.getSource();
 
         if(button == deleteBookButton){
-            frame.showPanel("registerBook");
+            frame.showPanel("deleteBook");
         } else if(button == deleteUserButton){
-            frame.showPanel("registerUser");
+            frame.showPanel("deleteUser");
         } else if(button == cancelButton){
             frame.showPanel("main");
         }
