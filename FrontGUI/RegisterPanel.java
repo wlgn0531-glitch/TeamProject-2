@@ -24,7 +24,7 @@ public class RegisterPanel extends JPanel
         this.setLayout(bl);
         GridLayout gl = new GridLayout(1,2,10,10);
         
-        JPanel registerPanel = new JPanel(gl);
+        JPanel optionPanel = new JPanel(gl);
         
         JButton registerBookButton = new JButton("신규 책 등록");
         JButton registerUserButton = new JButton("신규 이용자 등록");
@@ -32,8 +32,8 @@ public class RegisterPanel extends JPanel
         registerBookButton.addActionListener(new PanelChangeListener(frame, "registerBook"));
         registerUserButton.addActionListener(new PanelChangeListener(frame, "registerUser"));
         
-        registerPanel.add(registerBookButton);
-        registerPanel.add(registerUserButton);
+        optionPanel.add(registerBookButton);
+        optionPanel.add(registerUserButton);
         
         JPanel cancelPanel = new JPanel();
         JButton cancelButton = new JButton("취소");
@@ -42,6 +42,6 @@ public class RegisterPanel extends JPanel
         cancelButton.addActionListener(new PanelChangeListener(frame, "main"));
         
         this.add(cancelPanel,bl.SOUTH);
-        this.add(registerPanel,bl.CENTER);
+        this.add(optionPanel,bl.CENTER);
     }
 }

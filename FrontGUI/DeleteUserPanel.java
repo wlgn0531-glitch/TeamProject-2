@@ -57,7 +57,7 @@ public class DeleteUserPanel extends JPanel implements ActionListener
         
         //리스너 등록
         deleteButton.addActionListener(this);
-        cancelButton.addActionListener(new PanelChangeListener(frame, "delete"));
+        cancelButton.addActionListener(this);
         clearButton.addActionListener(this);
         
         this.add(checkInfoPanel,bl.CENTER);
@@ -75,11 +75,10 @@ public class DeleteUserPanel extends JPanel implements ActionListener
     {
         JButton button = (JButton)e.getSource();
         
-        String stID = stIDTextField.getText();
-        
         if(button == cancelButton){
-            frame.showPanel("main");
+            frame.showPanel("delete");
         } else if(button == deleteButton){
+            String stID = stIDTextField.getText();
             frame.getLibrary().deleteUser(stID);
             deleteInfoTextArea.append(frame.getLibrary().getMessage());
         } else if(button == clearButton){

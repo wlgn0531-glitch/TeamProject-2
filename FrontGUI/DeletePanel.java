@@ -23,17 +23,17 @@ public class DeletePanel extends JPanel
         this.setLayout(bl);
         GridLayout gl = new GridLayout(1,2,10,10);
         
-        //등록 버튼 패널
-        JPanel registerPanel = new JPanel(gl);
+        //삭제 버튼 패널
+        JPanel optionPanel = new JPanel(gl);
         
         JButton registerBookButton = new JButton("책 삭제");
         JButton registerUserButton = new JButton("이용자 삭제");
         
         registerBookButton.addActionListener(new PanelChangeListener(frame, "deleteBook"));
         registerUserButton.addActionListener(new PanelChangeListener(frame, "deleteUser"));
-        
-        registerPanel.add(registerBookButton);
-        registerPanel.add(registerUserButton);
+
+        optionPanel.add(registerBookButton);
+        optionPanel.add(registerUserButton);
         
         //취소 패널
         JPanel cancelPanel = new JPanel();
@@ -43,8 +43,6 @@ public class DeletePanel extends JPanel
         cancelButton.addActionListener(new PanelChangeListener(frame, "main"));
         
         this.add(cancelPanel,bl.SOUTH);
-        this.add(registerPanel,bl.CENTER);
+        this.add(optionPanel,bl.CENTER);
     }
-
-
 }

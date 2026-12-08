@@ -44,6 +44,7 @@ public class MainPanel extends JPanel
         buttonPanel.add(deleteButton);
         buttonPanel.add(checkButton);
         
+        buttonPanel.setBackground(Color.ORANGE);
         this.add(label,bl.NORTH);
         this.add(buttonPanel,bl.CENTER);
     }
