@@ -45,11 +45,17 @@ public class NewLibMS
         message = "";
         Book borrowedBook = bookDB.search(bookID);
         User borrower = userDB.search(userID);
-
-        if(borrower != null && borrowedBook != null){
-            borrowedBook.display();
-            borrower.display();
-
+        
+        if(borrower == null && borrowedBook != null){
+            message += "이용자를 찾을 수 없음!\n";
+        }
+        else if(borrower != null && borrowedBook == null){
+            message += "책을 찾을 수 없음!\n";
+        }
+        else if(borrower == null && borrowedBook == null){
+            message += "이용자와 책을 찾을 수 없음!\n";
+        }
+        else{
             boolean resultBook = borrowedBook.check();
             boolean resultUser = borrower.checkMaxLoan();
 
@@ -76,15 +82,6 @@ public class NewLibMS
 
                 loanDB.addLoan(loan);
             }
-        }
-        else if(borrower == null && borrowedBook != null){
-            message += "이용자를 찾을 수 없음!\n";
-        }
-        else if(borrower != null && borrowedBook == null){
-            message += "책을 찾을 수 없음!\n";
-        }
-        else if(borrower == null && borrowedBook == null){
-            message += "이용자와 책을 찾을 수 없음!\n";
         }
     }
 
@@ -238,13 +235,7 @@ public class NewLibMS
         Book borrowedBook = bookDB.search(bookID);
         User borrower = userDB.search(stID);
 
-        borrowedBook.display();
-        borrower.display();
-
         if(borrower != null && borrowedBook != null){
-            borrowedBook.display();
-            borrower.display();
-
             boolean resultBook = borrowedBook.check();
             boolean resultUser = borrower.checkMaxLoan();
 

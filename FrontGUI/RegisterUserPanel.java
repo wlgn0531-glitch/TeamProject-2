@@ -31,7 +31,6 @@ public class RegisterUserPanel extends JPanel implements ActionListener
         BorderLayout bl = new BorderLayout(5,5);
         this.setLayout(bl);
         
-        // 입력 패널
         JPanel inputPanel = new JPanel();
         
         JLabel userNameLabel = new JLabel("이름");
@@ -43,13 +42,10 @@ public class RegisterUserPanel extends JPanel implements ActionListener
         inputPanel.add(stIDLabel);
         inputPanel.add(stIDTextField);
         
-        //등록 확인/취소 패널
         JPanel checkInfoPanel = new JPanel();
         
         checkInfoPanel.add(registerButton);
         checkInfoPanel.add(cancelButton);
-        
-        //이용자 정보 출력 패널
         
         JPanel registerInfoPanel = new JPanel();
         
@@ -59,7 +55,6 @@ public class RegisterUserPanel extends JPanel implements ActionListener
         registerInfoPanel.add(new JScrollPane(registerInfoTextArea));
         registerInfoPanel.add(clearButton);
         
-        //리스너 등록
         registerButton.addActionListener(this);
         cancelButton.addActionListener(this);
         clearButton.addActionListener(this);
