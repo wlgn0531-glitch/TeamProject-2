@@ -14,12 +14,12 @@ public class DeleteUserPanel extends JPanel implements ActionListener
 {
     private MyFrame frame;
     
-    JTextField stIDTextField = new JTextField(20);
-    JTextArea deleteInfoTextArea = new JTextArea(15,40);
+    private JTextField stIDTextField = new JTextField(20);
+    private JTextArea deleteInfoTextArea = new JTextArea(15,40);
     
     private JButton clearButton = new JButton("Clear");
-    JButton deleteButton = new JButton("삭제");
-    JButton cancelButton = new JButton("취소");
+    private JButton deleteButton = new JButton("삭제");
+    private JButton cancelButton = new JButton("취소");
     /**
      * RegisterBookPanel 클래스의 객체 생성자
      */

@@ -48,10 +48,13 @@ public class HistoryPanel extends JPanel implements ActionListener
     }
     
     /**
-     * 예제 메소드 - 이 주석을 사용자에 맞게 바꾸십시오
+     * 버튼 클릭 시 동작을 처리하는 메소드
+     * 새로고침 버튼 클릭시 TextArea영역에 이전 대출 기록을 보여주고,
+     * 돌아가기 버튼 클릭시 mainPanel로 돌아가고,
+     * Clear버튼 클릭시 TextArea영역을 초기화 시킨다.
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 더하기 y의 결과값을 반환
+     * @param e : 새로고침 , 돌아가기, Clear 버튼 중 하나가 클릭되었을 때 발생하는
+     *             이벤트
      */
     public void actionPerformed(ActionEvent e)
     {

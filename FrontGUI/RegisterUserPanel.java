@@ -14,13 +14,13 @@ public class RegisterUserPanel extends JPanel implements ActionListener
 {
     private MyFrame frame;
     
-    JTextField userNameTextField = new JTextField(20);
-    JTextField stIDTextField = new JTextField(20);
-    JTextArea registerInfoTextArea = new JTextArea(15,40);
+    private JTextField userNameTextField = new JTextField(20);
+    private JTextField stIDTextField = new JTextField(20);
+    private JTextArea registerInfoTextArea = new JTextArea(15,40);
     
     private JButton clearButton = new JButton("Clear");
-    JButton registerButton = new JButton("등록");
-    JButton cancelButton = new JButton("취소");
+    private JButton registerButton = new JButton("등록");
+    private JButton cancelButton = new JButton("취소");
     /**
      * RegisterUserPanel 클래스의 객체 생성자
      */

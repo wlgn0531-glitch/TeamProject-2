@@ -15,11 +15,11 @@ public class CheckInfoPanel extends JPanel implements ActionListener
 {
     private MyFrame frame;
 
-    JTextArea onLoanTextArea = new JTextArea();
-    JTextArea forLoanTextArea = new JTextArea();
+    private JTextArea onLoanTextArea = new JTextArea();
+    private JTextArea forLoanTextArea = new JTextArea();
 
-    JButton updateButton = new JButton("새로고침");
-    JButton backButton = new JButton("돌아가기");
+    private JButton updateButton = new JButton("새로고침");
+    private JButton backButton = new JButton("돌아가기");
     /**
      * CheckInfoPanel 클래스의 객체 생성자
      */

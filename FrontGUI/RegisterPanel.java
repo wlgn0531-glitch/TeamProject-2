@@ -15,9 +15,9 @@ public class RegisterPanel extends JPanel implements ActionListener
 {
     private MyFrame frame;
     
-    JButton registerBookButton = new JButton("신규 책 등록");
-    JButton registerUserButton = new JButton("신규 이용자 등록");
-    JButton cancelButton = new JButton("취소");
+    private JButton registerBookButton = new JButton("신규 책 등록");
+    private JButton registerUserButton = new JButton("신규 이용자 등록");
+    private JButton cancelButton = new JButton("취소");
     /**
      * RegisterPanel 클래스의 객체 생성자
      */
@@ -53,7 +53,8 @@ public class RegisterPanel extends JPanel implements ActionListener
      * 신규 책 등록 등록 버튼은 신규 책 등록 패널로 교체한다.
      * 
      *
-     * @param e : 신규 이용자 등록 , 신규 책 등록 버튼 중 하나가 클릭되었을 때 발생하는 이벤트
+     * @param e : 신규 이용자 등록 , 신규 책 등록 버튼 중 하나가 클릭되었을 때 발생하는
+     *             이벤트
      */
     public void actionPerformed(ActionEvent e)
     {

@@ -17,12 +17,12 @@ public class ReturnPanel extends JPanel implements ActionListener
 {
     private MyFrame frame;
 
-    JTextField inputBookID = new JTextField(20);
-    JTextArea returnInfoTextArea = new JTextArea(15,40);    
+    private JTextField inputBookID = new JTextField(20);
+    private JTextArea returnInfoTextArea = new JTextArea(15,40);    
 
-    JButton clearButton = new JButton("Clear");
-    JButton returnButton = new JButton("반납");
-    JButton cancelButton = new JButton("취소");
+    private JButton clearButton = new JButton("Clear");
+    private JButton returnButton = new JButton("반납");
+    private JButton cancelButton = new JButton("취소");
     /**
      * ReturnPanel 클래스의 객체 생성자
      */
@@ -33,10 +33,10 @@ public class ReturnPanel extends JPanel implements ActionListener
         this.setLayout(bl);
 
         JPanel inputPanel = new JPanel();
-        JLabel bookID = new JLabel("책 등록번호");
+        JLabel bookIDLabel = new JLabel("책 등록번호");
 
         inputPanel.setBackground(Color.GREEN);
-        inputPanel.add(bookID);
+        inputPanel.add(bookIDLabel);
         inputPanel.add(inputBookID);
 
         JPanel checkInfoPanel = new JPanel();

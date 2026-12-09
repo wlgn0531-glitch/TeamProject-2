@@ -12,21 +12,19 @@ import java.awt.event.*;
  */
 public class MainPanel extends JPanel implements ActionListener
 {   
-    MyFrame frame;
-    JButton loanButton = new JButton("대출");
-    JButton returnButton = new JButton("반납");
-    JButton registerButton = new JButton("책/이용자 등록");
-    JButton deleteButton = new JButton("책/이용자 삭제");
-    JButton checkButton = new JButton("대출 현황 조회");
-    JButton historyButton = new JButton("이전 대출 기록 조회");
+    private MyFrame frame;
+    private JButton loanButton = new JButton("대출");
+    private JButton returnButton = new JButton("반납");
+    private JButton registerButton = new JButton("책/이용자 등록");
+    private JButton deleteButton = new JButton("책/이용자 삭제");
+    private JButton checkButton = new JButton("대출 현황 조회");
+    private JButton historyButton = new JButton("이전 대출 기록 조회");
     /**
      * MainPanel 클래스의 객체 생성자
      */
     public MainPanel(MyFrame frame)
     {   
         this.frame = frame;
-        BorderLayout bl = new BorderLayout();
-        this.setLayout(bl);
         JLabel label = new JLabel("");
 
 
@@ -37,21 +35,17 @@ public class MainPanel extends JPanel implements ActionListener
         checkButton.addActionListener(this);
         historyButton.addActionListener(this);
 
-        GridLayout gl = new GridLayout(2,2,10,10);
-        JPanel buttonPanel = new JPanel(gl);
+        GridLayout gl = new GridLayout(2,3,20,20);
+        this.setLayout(gl);
 
-        buttonPanel.setBorder(BorderFactory.createEmptyBorder(50, 50, 50, 50));
 
-        buttonPanel.add(loanButton);
-        buttonPanel.add(returnButton);
-        buttonPanel.add(registerButton);
-        buttonPanel.add(deleteButton);
-        buttonPanel.add(checkButton);
-        buttonPanel.add(historyButton);
+        this.add(loanButton);
+        this.add(returnButton);
+        this.add(registerButton);
+        this.add(deleteButton);
+        this.add(checkButton);
+        this.add(historyButton);
 
-        buttonPanel.setBackground(Color.ORANGE);
-        this.add(label,bl.NORTH);
-        this.add(buttonPanel,bl.CENTER);
     }
 
     /**

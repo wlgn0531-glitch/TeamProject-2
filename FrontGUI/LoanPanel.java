@@ -33,13 +33,13 @@ public class LoanPanel extends JPanel implements ActionListener
 
         JPanel inputPanel = new JPanel();
 
-        JLabel stID = new JLabel("학번");
-        JLabel bookID = new JLabel("책 등록번호");
+        JLabel stIDLabel = new JLabel("학번");
+        JLabel bookIDLabel = new JLabel("책 등록번호");
 
         inputPanel.setBackground(Color.GREEN);
-        inputPanel.add(stID);
+        inputPanel.add(stIDLabel);
         inputPanel.add(inputStID);
-        inputPanel.add(bookID);
+        inputPanel.add(bookIDLabel);
         inputPanel.add(inputBookID);
 
         JPanel checkInfoPanel = new JPanel();
