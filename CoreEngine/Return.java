@@ -39,26 +39,20 @@ public class Return
      */
     public String display()
     {
+        String message = "";
+        
+        if(this.overdue != true){
+            message = "정상반납";
+        }
+        else{
+            message = "연체반납";
+        }
+        
         return returnedBook.display() +
         "\n대출일시 : " + loanDate + "\n" +
         "반납일시 : " + returnDate + "\n" +
         returner.display() + "\n" +
-        "반납유형 : " + this.returnOverdueMessage() + "\n" +
+        "반납유형 : " + message + "\n" +
         "-----------------------------";
-    }
-
-    /**
-     * 연체유형의 메시지 반환하는 메소드
-     *
-     * @return    연체유형
-     */
-    public String returnOverdueMessage()
-    {
-        if(this.overdue != true){
-            return "정상반납";
-        }
-        else{
-            return "연체반납";
-        }
     }
 }

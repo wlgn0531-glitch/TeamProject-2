@@ -15,7 +15,7 @@ public class DeletePanel extends JPanel implements ActionListener
     
     JButton deleteBookButton = new JButton("책 삭제");
     JButton deleteUserButton = new JButton("이용자 삭제");
-    JButton cancelButton = new JButton("취소");
+    JButton cancelButton = new JButton("돌아가기");
     /**
      * DeletePanel 클래스의 객체 생성자
      */

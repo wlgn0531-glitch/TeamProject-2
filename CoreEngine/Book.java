@@ -68,9 +68,9 @@ public class Book implements Comparable
      *
      * @param  loan : 링크시킬 대출객체
      */
-    public void connect(Loan loan)
+    public void connect(Loan loanData)
     {
-        this.loanData = loan;
+        this.loanData = loanData;
     }
 
     /**
@@ -85,7 +85,7 @@ public class Book implements Comparable
     /**
      * TreeSet의 정렬을 NewLibMS에 맞게 Override 메소드
      *
-     * @param  obj : 비교할 책 객체
+     * @param  otherBook : 비교할 책 객체
      * @return  비교할 책 객체의 고유번호와 현재 책 고유번호를 비교하여
      *                  같으면 0, 현재 책 객체의 고유번호가 
      *                  비교할 책 객체의 고유번호보다 더 높으면 1, 낮으면 -1을 반환
@@ -101,17 +101,4 @@ public class Book implements Comparable
             return -1;
         }
     }
-
-    /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
-     *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
-     */
-    public int sampleMethod(int y)
-    {
-        // 여기에 코드를 작성하세요
-        return y;
-    }
-
 }

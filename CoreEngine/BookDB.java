@@ -111,7 +111,7 @@ public class BookDB
     /**
      * 대출 가능한 책 출력
      *
-     * @return    String 대출 가능한 책 목록 또는 해당하는 책 없음 메시지
+     * @return    대출 가능한 책 목록 또는 해당하는 책 없음 메시지
      */
     public String displayForLoanBook()
     {

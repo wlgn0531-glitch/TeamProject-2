@@ -21,7 +21,7 @@ public class LoanPanel extends JPanel implements ActionListener
     private JButton clearButton = new JButton("Clear");
     private JButton longLoanButton = new JButton("장기대출");
     private JButton loanButton = new JButton("대출");
-    private JButton cancelButton = new JButton("취소");
+    private JButton cancelButton = new JButton("돌아가기");
     /**
      * LoanPanel 클래스의 객체 생성자
      */

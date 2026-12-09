@@ -13,7 +13,7 @@ public class ReturnDB
     private ArrayList<Return> db;
 
     /**
-     * 반남 객체를 저장할 데이터베이스를 초기화하는 메소드
+     * 반납 객체를 저장할 데이터베이스를 초기화하는 메소드
      *
      */
     public void setReturnDB()

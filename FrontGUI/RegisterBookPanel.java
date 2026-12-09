@@ -20,7 +20,7 @@ public class RegisterBookPanel extends JPanel implements ActionListener
 
     private JButton clearButton = new JButton("Clear");
     private JButton registerButton = new JButton("등록");
-    private JButton cancelButton = new JButton("취소");
+    private JButton cancelButton = new JButton("돌아가기");
     /**
      * RegisterBookPanel 클래스의 객체 생성자
      */

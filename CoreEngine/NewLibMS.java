@@ -36,15 +36,15 @@ public class NewLibMS
     /**
      * 책을 빌리는 메소드
      *
-     * @param  userID : 학생의 학번
+     * @param  stID : 학생의 학번
      *         bookID : 책 번호
      * 
      */
-    public void borrowBook(String userID,int bookID)
+    public void borrowBook(String stID,int bookID)
     {   
         message = "";
         Book borrowedBook = bookDB.search(bookID);
-        User borrower = userDB.search(userID);
+        User borrower = userDB.search(stID);
         
         if(borrower == null && borrowedBook != null){
             message += "이용자를 찾을 수 없음!\n";
@@ -280,9 +280,9 @@ public class NewLibMS
     /**
      * 대출과 반납의 기록을 출력하는 메소드
      */
-    public String usedHistory()
+    public void usedHistory()
     {
-        return message = returnDB.usedHistory();
+        message = returnDB.usedHistory();
     }
 
 

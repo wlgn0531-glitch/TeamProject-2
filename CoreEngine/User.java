@@ -74,7 +74,7 @@ public class User
     /**
      * 대출 객체와 링크하는 메소드
      *
-     * @param  loan : 링크할 대출 객체
+     * @param  loanData : 링크할 대출 객체
      */
     public void connect(Loan loanData)
     {
@@ -95,6 +95,7 @@ public class User
     /**
      * 대출 객체와 링크를 끊는 메소드
      *
+     * @param  loanData : 링크를 끊을 대출 객체
      */
     public void disconnect(Loan loanData)
     {

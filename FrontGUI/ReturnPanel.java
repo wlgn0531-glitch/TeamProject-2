@@ -22,7 +22,7 @@ public class ReturnPanel extends JPanel implements ActionListener
 
     private JButton clearButton = new JButton("Clear");
     private JButton returnButton = new JButton("반납");
-    private JButton cancelButton = new JButton("취소");
+    private JButton cancelButton = new JButton("돌아가기");
     /**
      * ReturnPanel 클래스의 객체 생성자
      */

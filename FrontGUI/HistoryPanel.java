@@ -13,9 +13,9 @@ import java.awt.event.*;
 public class HistoryPanel extends JPanel implements ActionListener
 { 
     MyFrame frame;
-    
+
     JTextArea historyTextArea = new JTextArea(15,40);
-    
+
     JButton updateButton = new JButton("새로고침");
     JButton cancelButton = new JButton("돌아가기");
     JButton clearButton = new JButton("Clear");
@@ -27,26 +27,26 @@ public class HistoryPanel extends JPanel implements ActionListener
         this.frame = frame;
         BorderLayout bl = new BorderLayout(5,5);
         this.setLayout(bl);
-        
+
         JPanel updatePanel = new JPanel();
         updatePanel.add(updateButton);
-        
+
         JPanel textAreaPanel = new JPanel();
         textAreaPanel.add(new JScrollPane(historyTextArea));
-        
+
         JPanel checkPanel = new JPanel();
         checkPanel.add(cancelButton,bl.SOUTH);
         checkPanel.add(clearButton,bl.SOUTH);
-        
+
         updateButton.addActionListener(this);
         cancelButton.addActionListener(this);
         clearButton.addActionListener(this);
-        
+
         this.add(updatePanel,bl.NORTH);
         this.add(textAreaPanel,bl.CENTER);
         this.add(checkPanel,bl.SOUTH);
     }
-    
+
     /**
      * 버튼 클릭 시 동작을 처리하는 메소드
      * 새로고침 버튼 클릭시 TextArea영역에 이전 대출 기록을 보여주고,
@@ -59,7 +59,7 @@ public class HistoryPanel extends JPanel implements ActionListener
     public void actionPerformed(ActionEvent e)
     {
         JButton button = (JButton)e.getSource();
-        
+
         if(button == cancelButton){
             frame.showPanel("main");
         } else if(button == updateButton){
